@@ -22,6 +22,7 @@ Tài liệu tổ chức theo từng user story (tham chiếu *02_User_Stories.md
 | v0.1 | 01/07/2026 | Trangtth | Khởi tạo AC & Specs cho toàn bộ 27 user story đang hoạt động trong 02_User_Stories.md v0.3 (mô hình 1 vai trò Admin trường/BGH trường, đặt phòng/mượn trả/báo hỏng theo cơ chế nhập hộ) |
 | v0.2 | 01/07/2026 | Trangtth | Đồng bộ theo 02_User_Stories.md v0.4: xóa AC stub của Epic 0.2/US 0.2.1 và Epic 0.3/US 0.3.1 (đã xóa hẳn khỏi User Stories, không còn tồn tại để viết AC); gộp AC của US 0.1.5 (kéo-thả widget) vào US 0.4.1; đổi số thứ tự Epic 0.4 thành mục 1.2 |
 | v0.3 | 01/07/2026 | Trangtth | Đồng bộ theo 02_User_Stories.md v0.6: xóa mục 1.2 Epic 0.4/US 0.4.1 (Tùy chỉnh hiển thị & sắp xếp widget) — tính năng không còn trong phạm vi tài liệu |
+| v0.4 | 02/07/2026 | Trangtth | Đồng bộ theo 02_User_Stories.md v0.7 và code thực tế (`asset-catalog.tsx`, `asset-inventory.tsx`, `facilities.types.ts`): viết lại toàn bộ Epic 2.1 (mô hình Tài sản + N Đơn vị/mã QR, thêm US 2.1.4) và Epic 2.2 (tách US 2.2.1 thành 5 story theo quy trình thực tế: tạo đợt, bắt đầu & nhập kết quả, hoàn tất & chênh lệch, xác nhận/từ chối, kiểm kê lại) |
 
 ## Hướng dẫn block theo story
 
@@ -423,6 +424,8 @@ Tài liệu tổ chức theo từng user story (tham chiếu *02_User_Stories.md
 
 ### 3.1. Epic 2.1: Danh mục Tài sản
 
+> Mô hình dữ liệu: mỗi **Tài sản** (mã lô/loại, VD "Bộ bàn ghế học sinh") gồm N **Đơn vị** (`AssetUnit`) — mỗi đơn vị có mã đơn vị riêng, 1 mã QR riêng (giá trị `/kiem-ke/quet/{mã tài sản}/{mã đơn vị}`), trạng thái và giá trị còn lại theo dõi độc lập. Trạng thái/giá trị còn lại hiển thị ở cấp Tài sản trong bảng danh sách là tổng hợp từ các đơn vị con.
+
 #### 3.1.1. US 2.1.1 — Xem danh sách tài sản
 
 *Là Admin trường (BGH trường), tôi muốn xem danh sách tài sản, để có thể nắm tổng quan số lượng và tình trạng thiết bị.*
@@ -431,149 +434,332 @@ Tài liệu tổ chức theo từng user story (tham chiếu *02_User_Stories.md
 
 | AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
 |---|---|---|---|
-| AC1 | Có tài sản trong hệ thống | Mở danh sách tài sản | Hiển thị đủ tài sản: mã, tên, loại, phòng đặt, trạng thái, giá trị còn lại |
-| AC2 | Muốn lọc theo loại/phòng/trạng thái | Áp dụng bộ lọc | Danh sách cập nhật theo bộ lọc |
-| AC3 | Đã áp dụng bộ lọc | Bấm "Xuất Excel" | File Excel xuất ra đúng theo bộ lọc hiện tại, không phải toàn bộ dữ liệu |
+| AC1 | Có tài sản trong hệ thống | Mở danh sách tài sản | Hiển thị: mã tài sản, tên, loại, đơn vị tính, số lượng (đếm số đơn vị), vị trí, ngày mua, đơn giá, trạng thái (badge nếu toàn bộ đơn vị cùng trạng thái, hoặc liệt kê số lượng theo từng trạng thái nếu khác nhau) |
+| AC2 | Muốn tìm/lọc theo loại/trạng thái | Nhập từ khóa (mã tài sản/tên/mã đơn vị/số seri) hoặc chọn bộ lọc Loại tài sản / Trạng thái | Danh sách cập nhật theo từ khóa và bộ lọc (khớp nếu bất kỳ đơn vị nào của tài sản thỏa điều kiện) |
+| AC3 | Đã áp dụng bộ lọc | Bấm "Xuất Excel" | File Excel xuất ra theo bộ lọc hiện tại, mỗi dòng là 1 đơn vị (không phải 1 dòng/tài sản) |
 
 **c. Mockup / Field Spec**
 
 | ID# | Component | Type | Validation | Editable | Required | Description |
 |---|---|---|---|---|---|---|
-| 1 | Bộ lọc loại/phòng/trạng thái | dropdown | — | Có | Không | |
-| 2 | Bảng danh sách tài sản | table | — | Không | — | Mã, tên, loại, phòng, trạng thái, giá trị còn lại |
-| 3 | Nút "Xuất Excel" | button | — | — | — | Xuất theo bộ lọc hiện tại |
+| 1 | Ô tìm kiếm | text | — | Có | Không | Tìm theo mã tài sản, tên, mã đơn vị, số seri |
+| 2 | Bộ lọc Loại tài sản | dropdown multiselect | 6 loại: Máy chiếu, Máy tính, Dụng cụ thí nghiệm, Bàn ghế, Thiết bị âm thanh, Khác | Có | Không | |
+| 3 | Bộ lọc Trạng thái | dropdown multiselect | 4 trạng thái: Đang dùng, Hỏng, Đang sửa, Thanh lý | Có | Không | |
+| 4 | Bảng danh sách tài sản | table | — | Không | — | Mã tài sản, Tên, Loại, Đơn vị tính, Số lượng, Vị trí, Ngày mua, Đơn giá, Trạng thái, Thao tác |
+| 5 | Nút "Xuất Excel" | button | — | — | — | Xuất theo bộ lọc hiện tại, theo từng đơn vị |
+| 6 | 4 thẻ KPI | display card | — | Không | — | Tổng đơn vị, Đang sử dụng, Hỏng/Đang sửa, Tổng giá trị còn lại |
 
 ---
 
 #### 3.1.2. US 2.1.2 — Thêm mới tài sản
 
-*Là Admin trường (BGH trường), tôi muốn nhập tài sản mới vào hệ thống, để có thể theo dõi từ lúc mua về.*
+*Là Admin trường (BGH trường), tôi muốn nhập tài sản mới vào hệ thống theo hình thức quản lý (số lượng hoặc số seri), để có thể theo dõi từ lúc mua về đến từng đơn vị vật lý.*
 
 **b. Acceptance Criteria**
 
 | AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
 |---|---|---|---|
-| AC1 | Nhập đầy đủ thông tin hợp lệ (mã, tên, nguyên giá, phòng đặt, ngày khấu hao) | Bấm Lưu | Tài sản mới tạo với trạng thái "Đang dùng", Giá trị còn lại = Nguyên giá |
-| AC2 | Nhập mã tài sản đã tồn tại | Bấm Lưu | Hệ thống báo lỗi, không tạo bản ghi |
-| AC3 | Tài sản đã tồn tại một thời gian | Xem chi tiết tài sản | Giá trị còn lại tự tính theo khấu hao đã cấu hình (giảm dần theo thời gian) |
+| AC1 | Nhập đầy đủ thông tin hợp lệ, hình thức "Theo số lượng", số lượng = N | Bấm Lưu | Tạo tài sản mới + tự sinh N đơn vị (mã đơn vị dạng `{mã tài sản}-01`, `-02`...), mỗi đơn vị có 1 mã QR riêng, trạng thái "Đang dùng", giá trị còn lại = Đơn giá |
+| AC2 | Nhập đầy đủ thông tin hợp lệ, hình thức "Theo số seri", danh sách seri hợp lệ (không trống, không trùng trong danh sách, không trùng seri đã có trong hệ thống) | Bấm Lưu | Tạo tài sản mới + sinh 1 đơn vị/seri (mã đơn vị = seri), mỗi đơn vị có 1 mã QR riêng |
+| AC3 | Nhập mã tài sản đã tồn tại | Bấm Lưu | Hệ thống báo lỗi "Mã tài sản đã tồn tại", không tạo bản ghi |
+| AC4 | Hình thức "Theo số seri", nhập seri bị trùng trong danh sách vừa nhập hoặc trùng seri đã tồn tại hệ thống | Bấm Lưu | Hệ thống báo lỗi cụ thể seri bị trùng, không tạo bản ghi |
+| AC5 | Hình thức "Theo số lượng", số lượng < 1 (hoặc để trống) | Bấm Lưu | Hệ thống báo lỗi "Số lượng phải lớn hơn 0" |
+| AC6 | Tạo tài sản thành công | — | Hệ thống tự mở panel "Đơn vị & mã QR" của tài sản vừa tạo, nhắc in mã QR để dán trước khi đưa vào sử dụng |
 
 **c. Mockup / Field Spec**
 
 | ID# | Component | Type | Validation | Editable | Required | Description |
 |---|---|---|---|---|---|---|
-| 1 | Mã tài sản | text | unique | Có | Có | Không sửa được sau khi tạo (xem US 2.1.3) |
-| 2 | Tên, loại tài sản | text/dropdown | không trống | Có | Có | |
-| 3 | Nguyên giá | number | > 0 | Có | Có | |
-| 4 | Phòng đặt | dropdown | từ US 1.1.1 | Có | Có | |
-| 5 | Ngày bắt đầu khấu hao | date | — | Có | Có | Dùng để tính Giá trị còn lại |
+| 1 | Mã tài sản | text | unique | Có (khi tạo) | Có | Không sửa được sau khi tạo (xem US 2.1.3) |
+| 2 | Đơn vị tính | text (có gợi ý) | không trống | Có | Có | Gợi ý: Cái, Bộ, Chiếc, Hộp, Thùng, Quyển, Đôi |
+| 3 | Tên tài sản | text | không trống | Có | Có | |
+| 4 | Loại tài sản | dropdown | 6 loại (xem US 2.1.1) | Có | Có | |
+| 5 | Hình thức quản lý | toggle 2 lựa chọn | "Theo số lượng" / "Theo số seri" | Có (khi tạo, khóa sau khi tạo) | Có | Quyết định cách sinh đơn vị + mã QR |
+| 6 | Số lượng | number | ≥ 1 | Có (nếu "Theo số lượng") | Có (nếu "Theo số lượng") | Sinh tương ứng N đơn vị + N mã QR |
+| 7 | Danh sách số seri | textarea (mỗi dòng 1 seri) | không trống, không trùng | Có (nếu "Theo số seri") | Có (nếu "Theo số seri") | Sinh 1 đơn vị/seri |
+| 8 | Vị trí | dropdown | từ US 1.1.1 (danh mục phòng) | Có | Không | |
+| 9 | Ngày mua | date | — | Có | Không | Mặc định ngày hiện tại |
+| 10 | Đơn giá | number | ≥ 0 | Có | Không | Giá trị còn lại ban đầu của mỗi đơn vị = Đơn giá |
+| 11 | Mô tả chi tiết | textarea | — | Có | Không | Thông số kỹ thuật, ghi chú |
 
 **d. Business Rules**
 
 | Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
 |---|---|---|---|
 | BR1 | Mã tài sản đã tồn tại | Từ chối tạo mới | Mã tài sản duy nhất toàn hệ thống |
-| BR2 | Tài sản mới tạo | Giá trị còn lại = Nguyên giá, sau đó tự tính khấu hao theo thời gian | Công thức khấu hao cụ thể — xem câu hỏi mở #2 ở Project Brief |
+| BR2 | Tài sản mới tạo | Mỗi đơn vị có giá trị còn lại ban đầu = Đơn giá | Hệ thống hiện tại **không** tự động tính khấu hao theo thời gian — giá trị còn lại chỉ thay đổi khi Admin trường tự cập nhật thủ công (US 2.1.4). Công thức khấu hao tự động theo thời gian vẫn là câu hỏi mở #2 ở Project Brief |
+| BR3 | Hình thức "Theo số seri" | Mỗi seri phải duy nhất trong danh sách nhập và duy nhất toàn hệ thống | |
 
 **e. State Transitions**
 
 | Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
 |---|---|---|---|
-| *(mới tạo, hoặc tự động từ US 5.2.1)* | Lưu tài sản mới | Đang dùng | Mã tài sản hợp lệ, không trùng |
+| *(mới tạo, hoặc tự động từ US 5.2.1)* | Lưu tài sản mới | Mỗi đơn vị sinh ra ở trạng thái Đang dùng | Mã tài sản hợp lệ, không trùng; seri (nếu có) hợp lệ, không trùng |
 
 ---
 
 #### 3.1.3. US 2.1.3 — Cập nhật thông tin tài sản
 
-*Là Admin trường (BGH trường), tôi muốn cập nhật thông tin tài sản, để có thể đảm bảo dữ liệu chính xác theo thực tế.*
+*Là Admin trường (BGH trường), tôi muốn cập nhật thông tin tài sản và số lượng đơn vị, để có thể đảm bảo dữ liệu chính xác theo thực tế.*
 
 **b. Acceptance Criteria**
 
 | AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
 |---|---|---|---|
-| AC1 | Tài sản "Đang dùng" bị phát hiện hỏng | Đổi trạng thái sang "Hỏng" | Trạng thái cập nhật, ghi log |
-| AC2 | Tài sản "Hỏng" đang được xử lý (từ US 4.1.1) | Đổi trạng thái sang "Đang sửa" | Trạng thái cập nhật |
-| AC3 | Tài sản "Đang sửa" hoàn tất sửa chữa | Đổi trạng thái sang "Đang dùng" | Trạng thái cập nhật |
-| AC4 | Thử sửa mã tài sản đã tạo | Nhập mã mới | Trường mã bị khóa, không cho sửa |
-| AC5 | Bất kỳ thay đổi trạng thái nào | Lưu | Ghi log đầy đủ (ai, khi nào, chuyển từ đâu sang đâu) |
+| AC1 | Đơn vị "Đang dùng" bị phát hiện hỏng | Đổi trạng thái đơn vị đó sang "Hỏng" (US 2.1.4) | Trạng thái đơn vị cập nhật |
+| AC2 | Đơn vị "Hỏng" đang được xử lý (từ US 4.1.1) | Đổi trạng thái sang "Đang sửa" | Trạng thái cập nhật |
+| AC3 | Đơn vị "Đang sửa" hoàn tất sửa chữa | Đổi trạng thái sang "Đang dùng" | Trạng thái cập nhật |
+| AC4 | Thử sửa mã tài sản hoặc hình thức quản lý đã tạo | Mở form chỉnh sửa | Hai trường này bị khóa (disabled), không cho sửa |
+| AC5 | Tài sản "Theo số lượng", sửa Số lượng tăng lên | Bấm Lưu thay đổi | Hệ thống tự sinh thêm đơn vị mới (kèm mã QR mới), thông báo số đơn vị đã sinh thêm |
+| AC6 | Tài sản "Theo số lượng", sửa Số lượng giảm xuống, đủ số đơn vị "Đang dùng" (chưa có lịch sử) để bớt | Bấm Lưu thay đổi | Hệ thống bớt các đơn vị "Đang dùng" (ưu tiên đơn vị đánh số cuối), thông báo số đơn vị đã bớt |
+| AC7 | Tài sản "Theo số lượng", sửa Số lượng giảm xuống nhưng không đủ đơn vị "Đang dùng" để bớt (phần còn lại đã Hỏng/Đang sửa/Thanh lý) | Bấm Lưu thay đổi | Hệ thống từ chối, báo rõ số đơn vị có thể bớt và số đơn vị không thể bớt vì đã có lịch sử |
 
 **c. Mockup / Field Spec**
 
 | ID# | Component | Type | Validation | Editable | Required | Description |
 |---|---|---|---|---|---|---|
 | 1 | Mã tài sản | text | — | Không | — | Read-only |
-| 2 | Tên, loại, phòng đặt | text/dropdown | như US 2.1.2 | Có | Có | |
-| 3 | Trạng thái | dropdown | theo BR/state | Có | Có | |
+| 2 | Hình thức quản lý | toggle | — | Không | — | Read-only, có ghi chú giải thích lý do khóa |
+| 3 | Tên, loại, đơn vị tính, vị trí, ngày mua, đơn giá, mô tả | text/dropdown | như US 2.1.2 | Có | Có (theo từng trường) | |
+| 4 | Số lượng (nếu "Theo số lượng") | number | ≥ 1 | Có | Có | Tăng/giảm theo BR ở AC5–AC7 |
+| 5 | Danh sách seri (nếu "Theo số seri") | textarea | — | Không | — | Khóa sau khi tạo — không thêm/bớt seri qua form sửa |
 
 **d. Business Rules**
 
 | Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
 |---|---|---|---|
-| BR1 | Mã tài sản đã tạo | Không cho sửa | |
-| BR2 | Mọi thay đổi trạng thái | Ghi log đầy đủ | Ràng buộc nền |
+| BR1 | Mã tài sản, hình thức quản lý đã tạo | Không cho sửa | Đổi hình thức sẽ phá vỡ mã QR/lịch sử đã gắn với từng đơn vị |
+| BR2 | Giảm số lượng tài sản "Theo số lượng" | Chỉ được bớt đơn vị đang "Đang dùng" (chưa có lịch sử Hỏng/Đang sửa/Thanh lý) | Ưu tiên bớt đơn vị đánh số cuối cùng trở lên |
 
 **e. State Transitions**
 
-| Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
+| Từ trạng thái (đơn vị) | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
 |---|---|---|---|
 | Đang dùng | Phát hiện hỏng (thủ công, hoặc tự động từ US 3.1.2 khi trả về hỏng) | Hỏng | |
 | Hỏng | Bắt đầu sửa (US 4.1.1 phân công) | Đang sửa | |
 | Đang sửa | Sửa xong | Đang dùng | |
-| Đang dùng / Hỏng | Duyệt thanh lý (US 6.1.1) | Đã thanh lý | Không đang trong phiếu mượn nào (US 3.1.1 BR) |
+| Đang dùng / Hỏng | Duyệt thanh lý (US 6.1.1) | Thanh lý | Không đang trong phiếu mượn nào (US 3.1.1 BR) |
 
 ---
 
-### 3.2. Epic 2.2: Kiểm kê Tài sản
+#### 3.1.4. US 2.1.4 — Quản lý đơn vị & mã QR của tài sản
 
-#### 3.2.1. US 2.2.1 — Tạo đợt kiểm kê
-
-*Là Admin trường (BGH trường), tôi muốn tạo đợt kiểm kê, để có thể bắt đầu quy trình đếm và đối chiếu tài sản thực tế.*
-
-**a. BPMN / Process Flow**
-
-| ID# | Bước | Mô tả | Người thực hiện | Ghi chú |
-|---|---|---|---|---|
-| 1 | Tạo đợt kiểm kê | Chọn phạm vi (toàn trường/theo phòng), thời gian thực hiện | Admin trường (BGH trường) | |
-| 2 | Phân công | Ghi nhận người phụ trách kiểm đếm thực tế cho từng phòng/khu vực | Admin trường (BGH trường) | Nội bộ, không cần tài khoản riêng |
-| 3 | Nhập kết quả | Nhập số lượng/tình trạng thực tế đếm được | Admin trường (BGH trường) | |
-| 4 | Báo cáo chênh lệch | Hệ thống tự so sánh sổ sách vs thực tế | Hệ thống | |
-| 5 | Xác nhận hoàn tất | Admin trường xác nhận để đợt kiểm kê có hiệu lực chính thức | Admin trường (BGH trường) | Không qua bước duyệt cấp trên riêng |
-| 6 | Xuất biên bản | Xuất Excel biên bản kiểm kê | Admin trường (BGH trường) | |
+*Là Admin trường (BGH trường), tôi muốn xem, cập nhật trạng thái/giá trị còn lại và in mã QR cho từng đơn vị (hoặc nhiều đơn vị cùng lúc) của một tài sản, để có thể dán mã QR phục vụ kiểm kê và quản lý theo từng đơn vị vật lý thực tế.*
 
 **b. Acceptance Criteria**
 
 | AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
 |---|---|---|---|
-| AC1 | Chọn phạm vi và thời gian hợp lệ | Tạo đợt kiểm kê | Đợt kiểm kê mới ở trạng thái "Đang thực hiện", tài sản trong phạm vi bị khóa không cho thanh lý |
-| AC2 | Đợt kiểm kê đang "Đang thực hiện" | Thử đề xuất thanh lý một tài sản thuộc phạm vi | Hệ thống từ chối, báo tài sản đang trong đợt kiểm kê |
-| AC3 | Đã nhập đủ kết quả kiểm đếm | Bấm "Tạo báo cáo chênh lệch" | Hệ thống tự so sánh số liệu sổ sách và thực tế, liệt kê chênh lệch (nếu có) |
-| AC4 | Có báo cáo chênh lệch | Admin trường bấm "Xác nhận hoàn tất" | Đợt kiểm kê chuyển "Đã xác nhận", có hiệu lực chính thức, có thể xuất biên bản Excel |
-| AC5 | Đợt kiểm kê "Đã xác nhận" | Thử sửa lại kết quả đã nhập | Hệ thống từ chối, chỉ cho xem lại (đã đóng) |
+| AC1 | Tài sản có N đơn vị | Bấm "Xem chi tiết" (icon mắt) trên dòng tài sản | Mở panel liệt kê thông tin tài sản + danh sách N đơn vị, mỗi đơn vị hiển thị mã QR, mã đơn vị, số seri (nếu có), vị trí, trạng thái, giá trị còn lại |
+| AC2 | Đang xem panel đơn vị | Đổi trạng thái hoặc sửa giá trị còn lại của 1 đơn vị | Cập nhật ngay trạng thái/giá trị còn lại của đơn vị đó |
+| AC3 | Đang xem panel đơn vị | Chọn nhiều đơn vị (checkbox), chọn trạng thái đích, bấm "Áp dụng" | Toàn bộ đơn vị đã chọn chuyển sang trạng thái đích |
+| AC4 | Đang xem panel đơn vị hoặc bảng danh sách tài sản | Bấm "In mã QR" (1 đơn vị / các đơn vị đã chọn / toàn bộ) | Mở giao diện in gồm mã QR + tên tài sản + mã đơn vị cho từng đơn vị tương ứng |
 
 **c. Mockup / Field Spec**
 
 | ID# | Component | Type | Validation | Editable | Required | Description |
 |---|---|---|---|---|---|---|
-| 1 | Phạm vi kiểm kê | dropdown/multiselect | — | Có | Có | Toàn trường / theo phòng |
-| 2 | Thời gian thực hiện | date range | ngày kết thúc ≥ bắt đầu | Có | Có | |
-| 3 | Bảng nhập kết quả | table (inline edit) | số lượng ≥ 0 | Có | Có | Theo từng tài sản trong phạm vi |
-| 4 | Bảng báo cáo chênh lệch | table | — | Không | — | Sổ sách vs thực tế, đánh dấu dòng lệch |
-| 5 | Nút "Xác nhận hoàn tất" | button | chỉ hiện khi đã nhập đủ kết quả | — | — | |
-| 6 | Nút "Xuất biên bản Excel" | button | chỉ hiện sau khi Đã xác nhận | — | — | |
+| 1 | Panel thông tin tài sản | display | — | Không | — | Loại, đơn vị tính, vị trí, ngày mua, đơn giá, hình thức quản lý, mô tả |
+| 2 | Danh sách đơn vị | table/list | — | Có (trạng thái, giá trị còn lại) | — | Mỗi dòng: checkbox chọn, mã QR, mã đơn vị, seri, vị trí, trạng thái (dropdown), giá trị còn lại (number), nút in |
+| 3 | Thanh thao tác hàng loạt | toolbar | chỉ hiện khi có đơn vị được chọn | — | — | In mã QR đã chọn, chuyển trạng thái hàng loạt, bỏ chọn |
+
+---
+
+### 3.2. Epic 2.2: Kiểm kê Tài sản
+
+> Quy trình đầy đủ: Tạo đợt (US 2.2.1) → Bắt đầu kiểm kê & nhập kết quả (US 2.2.2) → Hoàn tất & xem chênh lệch (US 2.2.3) → Xác nhận/Từ chối (US 2.2.4) → nếu Từ chối: Kiểm kê lại (US 2.2.5, quay lại US 2.2.2).
+
+#### 3.2.1. US 2.2.1 — Tạo đợt kiểm kê
+
+*Là Admin trường (BGH trường), tôi muốn tạo đợt kiểm kê với phạm vi, thời gian và hội đồng kiểm kê, để có thể bắt đầu quy trình đếm và đối chiếu tài sản thực tế.*
+
+**a. BPMN / Process Flow**
+
+| ID# | Bước | Mô tả | Người thực hiện | Ghi chú |
+|---|---|---|---|---|
+| 1 | Tạo đợt kiểm kê | Nhập mã, tên, chọn phạm vi (Toàn trường hoặc theo phòng, chọn nhiều), thời gian, hội đồng kiểm kê (chọn thành viên + 1 Trưởng ban) | Admin trường (BGH trường) | Đợt ở trạng thái "Đang chuẩn bị", còn sửa tự do |
+| 2 | Bắt đầu kiểm kê | Chuyển đợt sang "Đang kiểm kê"; khóa tài sản trong phạm vi khỏi đề xuất thanh lý | Admin trường (BGH trường) | Ref US 2.2.2 |
+| 3 | Nhập kết quả | Nhập số lượng thực tế (Sử dụng được / Hỏng / Mất / Thừa) cho từng tài sản trong phạm vi; có thể "Lưu tạm" nhiều lần | Admin trường (BGH trường) / hội đồng kiểm kê | Ref US 2.2.2 |
+| 4 | Hoàn tất, gửi duyệt | Hệ thống tự tính Đã khớp và Chênh lệch, chuyển đợt sang "Chờ xác nhận", khóa kết quả | Admin trường (BGH trường) | Ref US 2.2.3 |
+| 5 | Xác nhận / Từ chối | Xác nhận → "Đã xác nhận" (chính thức); Từ chối → "Từ chối" (bắt buộc nhập lý do) | Admin trường (BGH trường) | Ref US 2.2.4 |
+| 6 | Kiểm kê lại (nếu bị từ chối) | Đợt quay về "Đang kiểm kê", giữ nguyên kết quả đã nhập để chỉnh sửa tiếp | Admin trường (BGH trường) | Ref US 2.2.5 |
+| 7 | Xuất báo cáo | Xuất Excel danh sách đợt hoặc phiếu kiểm kê chi tiết theo đợt | Admin trường (BGH trường) | Có thể xuất ở bất kỳ trạng thái nào |
+
+**b. Acceptance Criteria**
+
+| AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
+|---|---|---|---|
+| AC1 | Nhập mã, tên, phạm vi, thời gian, hội đồng hợp lệ | Bấm "Tạo đợt kiểm kê" | Đợt kiểm kê mới ở trạng thái "Đang chuẩn bị" |
+| AC2 | Nhập mã đợt đã tồn tại | Bấm Lưu | Hệ thống báo lỗi "Mã đợt kiểm kê đã tồn tại", không tạo bản ghi |
+| AC3 | Chưa chọn phạm vi, hoặc chưa chọn hội đồng, hoặc hội đồng chưa có ai là Trưởng ban | Bấm Lưu | Hệ thống báo lỗi tương ứng, không tạo/lưu bản ghi |
+| AC4 | Đợt đang "Đang chuẩn bị" | Bấm "Chỉnh sửa" | Cho sửa toàn bộ thông tin đợt (trừ mã đợt) |
+| AC5 | Đợt đang "Đang kiểm kê" / "Chờ xác nhận" / "Đã xác nhận" / "Từ chối" | Thử chỉnh sửa thông tin đợt | Không cho sửa (nút "Chỉnh sửa" ẩn) |
+
+**c. Mockup / Field Spec**
+
+| ID# | Component | Type | Validation | Editable | Required | Description |
+|---|---|---|---|---|---|---|
+| 1 | Mã đợt | text | unique | Có (khi tạo) | Có | Khóa sau khi tạo |
+| 2 | Tên đợt kiểm kê | text | không trống | Có | Có | |
+| 3 | Phạm vi | dropdown multiselect | ít nhất 1 | Có | Có | "Toàn trường" hoặc chọn nhiều phòng cụ thể (từ US 1.1.1) |
+| 4 | Hội đồng kiểm kê | dropdown multiselect + chọn Trưởng ban | ít nhất 1 thành viên, đúng 1 Trưởng ban | Có | Có | Danh sách nhân sự nội bộ (chưa dùng chung với danh mục nhân sự toàn hệ thống — xem câu hỏi mở #3 Project Brief) |
+| 5 | Ngày bắt đầu / Ngày kết thúc | date | — | Có | Có | |
+| 6 | Tổng số tài sản | number | ≥ 0 | Có | Không | Nhập tay, không tự tính từ phạm vi |
+| 7 | 4 thẻ KPI | display card | — | Không | — | Tổng đợt kiểm kê, Đang kiểm kê, Chờ xác nhận, Chênh lệch phát hiện |
 
 **d. Business Rules**
 
 | Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
 |---|---|---|---|
-| BR1 | Tài sản thuộc phạm vi kiểm kê đang "Đang thực hiện" | Không cho đề xuất thanh lý tài sản đó | |
-| BR2 | Đợt kiểm kê được Admin trường xác nhận hoàn tất | Có hiệu lực chính thức | Không qua bước duyệt cấp trên riêng |
+| BR1 | Mã đợt kiểm kê đã tồn tại | Từ chối tạo mới | Mã đợt duy nhất toàn hệ thống |
+| BR2 | Hội đồng kiểm kê | Phải có ít nhất 1 thành viên và đúng 1 người là Trưởng ban | Chọn thành viên đầu tiên sẽ tự động thành Trưởng ban nếu chưa có ai |
 
 **e. State Transitions**
 
 | Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
 |---|---|---|---|
-| *(mới tạo)* | Tạo đợt kiểm kê | Đang thực hiện | Phạm vi + thời gian hợp lệ |
-| Đang thực hiện | Nhập đủ kết quả + tạo báo cáo chênh lệch | Chờ xác nhận | Đã nhập kết quả cho toàn bộ phạm vi |
-| Chờ xác nhận | Admin trường xác nhận hoàn tất | Đã xác nhận | |
+| *(mới tạo)* | Tạo đợt kiểm kê | Đang chuẩn bị | Phạm vi + thời gian + hội đồng hợp lệ |
+
+---
+
+#### 3.2.2. US 2.2.2 — Bắt đầu kiểm kê & nhập kết quả thực tế
+
+*Là Admin trường (BGH trường), tôi muốn bắt đầu đợt kiểm kê và nhập số lượng thực tế (sử dụng được / hỏng / mất / thừa) cho từng tài sản trong phạm vi, để có thể ghi nhận đúng hiện trạng đếm được.*
+
+**b. Acceptance Criteria**
+
+| AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
+|---|---|---|---|
+| AC1 | Đợt đang "Đang chuẩn bị" | Bấm "Bắt đầu kiểm kê" (có xác nhận) | Đợt chuyển "Đang kiểm kê"; tài sản trong phạm vi bị khóa không cho đề xuất thanh lý (US 6.1.1) |
+| AC2 | Đợt đang "Đang kiểm kê" | Mở trang chi tiết đợt | Hiển thị bảng tài sản thuộc phạm vi, cột "Trước kiểm kê" (Sử dụng được / Hỏng / Mất) tự tính từ trạng thái hiện tại của các đơn vị, không cho sửa |
+| AC3 | Đang ở bảng nhập kết quả | Nhập số vào 4 ô Sau kiểm kê (Sử dụng được / Hỏng / Mất / Thừa) cho từng tài sản | Giá trị được giữ ở bản nháp (draft), cột Chênh lệch cập nhật theo thời gian thực (màu đỏ nếu âm, xanh nếu dương) |
+| AC4 | Đang nhập kết quả | Bấm "Lưu tạm" | Lưu bản nháp vào đợt kiểm kê, đợt vẫn ở trạng thái "Đang kiểm kê", có thể quay lại nhập tiếp |
+| AC5 | Nhập số âm vào ô kết quả | — | Hệ thống tự chặn về 0 (không cho số âm) |
+
+**c. Mockup / Field Spec**
+
+| ID# | Component | Type | Validation | Editable | Required | Description |
+|---|---|---|---|---|---|---|
+| 1 | Bảng tài sản kiểm kê | table (2 dòng header) | — | — | — | Cột trái: STT, Tên thiết bị, Mã thiết bị, Đơn vị, Quản lý theo SL/serial, Tổng, Tổng đang mượn, Tổng còn lại |
+| 2 | Nhóm cột "Trước kiểm kê" | table group | tự tính, read-only | Không | — | Sử dụng được / Hỏng / Mất — suy ra từ trạng thái đơn vị hiện tại, Mất luôn = 0 (chưa có unit nào mang trạng thái Mất) |
+| 3 | Nhóm cột "Sau kiểm kê" | table group (inline edit) | số ≥ 0 | Có (khi đang "Đang kiểm kê") | Có | Sử dụng được / Hỏng / Mất / Thừa — nhập tay |
+| 4 | Nhóm cột "Chênh lệch" | table group | tự tính | Không | — | Sử dụng được, Hỏng = (Sau) − (Trước), tô màu theo dấu |
+| 5 | Nút "Lưu tạm" | button | chỉ hiện khi "Đang kiểm kê" | — | — | |
+
+**d. Business Rules**
+
+| Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
+|---|---|---|---|
+| BR1 | Tài sản thuộc phạm vi kiểm kê, đợt đang "Đang kiểm kê" | Không cho đề xuất thanh lý tài sản đó | Ref US 6.1.1 |
+| BR2 | Cột "Trước kiểm kê" | Luôn suy ra tự động từ trạng thái hiện tại của các đơn vị (Đang dùng → Sử dụng được; Hỏng/Đang sửa → Hỏng), không lưu số liệu riêng | Tránh lệch dữ liệu thật so với danh mục tài sản |
+| BR3 | Đơn vị đã "Thanh lý" | Không tính vào phạm vi kiểm kê | Không còn là tài sản đang quản lý |
+
+**e. State Transitions**
+
+| Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
+|---|---|---|---|
+| Đang chuẩn bị | Bấm "Bắt đầu kiểm kê" | Đang kiểm kê | |
+
+---
+
+#### 3.2.3. US 2.2.3 — Hoàn tất kiểm kê & xem báo cáo chênh lệch
+
+*Là Admin trường (BGH trường), tôi muốn hoàn tất nhập kết quả và gửi duyệt, để hệ thống tự tính chênh lệch giữa số liệu trước/sau kiểm kê.*
+
+**b. Acceptance Criteria**
+
+| AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
+|---|---|---|---|
+| AC1 | Đợt đang "Đang kiểm kê", đã nhập kết quả | Bấm "Hoàn tất, gửi duyệt" (có xác nhận) | Hệ thống tính "Đã khớp" = tổng số "Sử dụng được" đã nhập; "Chênh lệch" = tổng (thiếu hụt so với trước kiểm kê) + (số thừa); đợt chuyển "Chờ xác nhận" |
+| AC2 | Đợt đã chuyển "Chờ xác nhận" | Mở lại trang chi tiết | Bảng kết quả hiển thị read-only (không sửa được nữa) |
+| AC3 | Đang xem trang chi tiết đợt | Bấm "Xuất Excel" (phiếu kiểm kê) | Xuất file Excel chi tiết theo từng tài sản: trước/sau kiểm kê (SD được/Hỏng/Mất/Thừa) và chênh lệch |
+
+**c. Mockup / Field Spec**
+
+| ID# | Component | Type | Validation | Editable | Required | Description |
+|---|---|---|---|---|---|---|
+| 1 | Nút "Hoàn tất, gửi duyệt" | button | chỉ hiện khi "Đang kiểm kê" | — | — | Có dialog xác nhận trước khi gửi |
+| 2 | Nút "Xuất Excel" (phiếu kiểm kê) | button | — | — | — | File `phieu-kiem-ke-{mã đợt}` |
+
+**d. Business Rules**
+
+| Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
+|---|---|---|---|
+| BR1 | Đã khớp | = tổng số lượng "Sử dụng được" đã nhập trên toàn bộ tài sản trong phạm vi | |
+| BR2 | Chênh lệch | = Σ max(Sử dụng được trước kiểm kê − Sử dụng được sau kiểm kê, 0) + Σ Thừa, theo từng tài sản | Không tính chênh lệch theo cột Hỏng/Mất vào tổng Chênh lệch hiển thị ở danh sách đợt (chỉ hiển thị chi tiết ở bảng/Excel) |
+
+**e. State Transitions**
+
+| Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
+|---|---|---|---|
+| Đang kiểm kê | Bấm "Hoàn tất, gửi duyệt" | Chờ xác nhận | |
+
+---
+
+#### 3.2.4. US 2.2.4 — Xác nhận hoặc từ chối kết quả kiểm kê
+
+*Là Admin trường (BGH trường), tôi muốn xác nhận hoặc từ chối kết quả kiểm kê đã gửi duyệt, để có thể đảm bảo số liệu chính thức trước khi đóng đợt.*
+
+**b. Acceptance Criteria**
+
+| AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
+|---|---|---|---|
+| AC1 | Đợt đang "Chờ xác nhận" | Bấm "Xác nhận" (có dialog xác nhận) | Đợt chuyển "Đã xác nhận", có hiệu lực chính thức, không qua bước duyệt cấp trên riêng |
+| AC2 | Đợt đang "Chờ xác nhận" | Bấm "Từ chối", nhập lý do, xác nhận | Đợt chuyển "Từ chối", lý do được lưu và hiển thị trên trang chi tiết |
+| AC3 | Bấm "Từ chối" nhưng để trống lý do | Bấm nút xác nhận trong dialog | Hệ thống báo lỗi "Vui lòng nhập lý do từ chối", không đổi trạng thái |
+| AC4 | Đợt "Đã xác nhận" | Thử sửa lại kết quả đã nhập | Không có thao tác nào cho phép sửa — chỉ xem lại |
+
+**c. Mockup / Field Spec**
+
+| ID# | Component | Type | Validation | Editable | Required | Description |
+|---|---|---|---|---|---|---|
+| 1 | Nút "Xác nhận" | button | chỉ hiện khi "Chờ xác nhận" | — | — | |
+| 2 | Nút "Từ chối" + dialog nhập lý do | button + textarea | lý do không trống | Có | Có | |
+
+**d. Business Rules**
+
+| Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
+|---|---|---|---|
+| BR1 | Đợt kiểm kê được Admin trường xác nhận | Có hiệu lực chính thức | Không qua bước duyệt cấp trên riêng |
+| BR2 | Đợt bị từ chối | Bắt buộc có lý do từ chối, lưu lại để xem khi kiểm kê lại (US 2.2.5) | |
+
+**e. State Transitions**
+
+| Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
+|---|---|---|---|
+| Chờ xác nhận | Xác nhận | Đã xác nhận | |
+| Chờ xác nhận | Từ chối | Từ chối | Phải nhập lý do |
+
+---
+
+#### 3.2.5. US 2.2.5 — Kiểm kê lại sau khi bị từ chối
+
+*Là Admin trường (BGH trường), tôi muốn đưa đợt kiểm kê bị từ chối quay lại trạng thái đang kiểm kê, để hội đồng có thể bổ sung/chỉnh sửa và nộp lại kết quả.*
+
+**b. Acceptance Criteria**
+
+| AC# | Given (bối cảnh) | When (hành động) | Then (kết quả mong đợi) |
+|---|---|---|---|
+| AC1 | Đợt đang "Từ chối" | Bấm "Kiểm kê lại" (có xác nhận) | Đợt chuyển về "Đang kiểm kê", xóa lý do từ chối đang hiển thị |
+| AC2 | Đợt vừa chuyển về "Đang kiểm kê" từ "Từ chối" | Mở trang chi tiết | Kết quả đã nhập trước đó (nếu có) vẫn còn để chỉnh sửa tiếp — không phải nhập lại từ đầu |
+
+**c. Mockup / Field Spec**
+
+| ID# | Component | Type | Validation | Editable | Required | Description |
+|---|---|---|---|---|---|---|
+| 1 | Nút "Kiểm kê lại" | button | chỉ hiện khi "Từ chối" | — | — | Có dialog xác nhận |
+
+**d. Business Rules**
+
+| Rule# | Điều kiện (IF) | Hành động / Kết quả (THEN) | Ghi chú |
+|---|---|---|---|
+| BR1 | Kiểm kê lại từ trạng thái "Từ chối" | Xóa lý do từ chối, giữ nguyên kết quả đã nhập | Cho phép hội đồng sửa tiếp trên nền kết quả cũ thay vì nhập lại |
+
+**e. State Transitions**
+
+| Từ trạng thái | Sự kiện / Hành động | Đến trạng thái | Guard (điều kiện) |
+|---|---|---|---|
+| Từ chối | Bấm "Kiểm kê lại" | Đang kiểm kê | |
 
 ---
 
