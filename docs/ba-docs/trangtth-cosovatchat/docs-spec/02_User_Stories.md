@@ -23,6 +23,7 @@
 | v0.4 | 01/07/2026 | Trang | Dọn dẹp trùng lặp: xóa hẳn Epic 0.2 (Dashboard BGH) và Epic 0.3 (Dashboard Giáo viên) — 2 stub đã đánh dấu deprecated/out-of-scope, không còn nội dung riêng để giữ. Gộp US 0.1.5 (kéo-thả widget) vào US 0.4.1 (đổi tên Epic 0.4 thành "1.2" cho liền mạch số thứ tự, giữ nguyên ID Epic 0.4/US 0.4.1 để không phá vỡ tham chiếu với 03_Acceptance_Criteria_and_Specs.md) |
 | v0.5 | 01/07/2026 | Trang | Dọn dẹp trùng lặp tiếp: rút gọn mô tả cấp Epic ở 7 epic (0.4, 1.2, 2.2, 4.1, 4.2, 5.1, 5.2, 6.1) vì đang lặp lại gần như nguyên văn nội dung của US con duy nhất/đầu tiên bên dưới — nội dung chi tiết (Priority, Estimate, Dependency, BR...) vẫn giữ nguyên ở cấp US, không đổi ID nào |
 | v0.6 | 01/07/2026 | Trang | Bỏ hẳn Epic 0.4 (Cấu hình Dashboard) và US 0.4.1 theo yêu cầu — tính năng tùy chỉnh/kéo-thả widget không còn trong phạm vi tài liệu này. Đã đồng bộ xóa mục tương ứng ở 03_Acceptance_Criteria_and_Specs.md v0.3 |
+| v0.7 | 02/07/2026 | Trang | Đồng bộ Epic 2.1 (Danh mục Tài sản) và Epic 2.2 (Kiểm kê Tài sản) theo code đã triển khai (`asset-catalog.tsx`, `asset-inventory.tsx`): mô hình tài sản đổi thành Tài sản (mã lô) gồm N Đơn vị vật lý (mỗi đơn vị có mã QR, trạng thái, giá trị còn lại riêng); thêm US 2.1.4 (Quản lý đơn vị & mã QR); Epic 2.2 mở rộng quy trình đầy đủ với Hội đồng kiểm kê, trạng thái Từ chối/kiểm kê lại — tách thành US 2.2.1 đến US 2.2.5 |
 
 ---
 
@@ -54,7 +55,7 @@ Là Admin trường (BGH trường), tôi muốn thấy danh sách công việc 
 |---|---|
 | **Priority (MoSCoW)** | Must |
 | **Estimate** | 5 SP |
-| **Dependency** | Phụ thuộc US 1.2.3 (đặt phòng chờ xác nhận), US 4.1.1 (yêu cầu SC chưa phân công/khẩn cấp), US 4.2.1 (bảo trì định kỳ đến hạn), US 3.1.1 (thiết bị quá hạn mượn), US 6.1.1 (đề xuất thanh lý), US 5.1.1 (kế hoạch mua sắm), US 2.2.1 (kết quả kiểm kê chờ xác nhận) |
+| **Dependency** | Phụ thuộc US 1.2.3 (đặt phòng chờ xác nhận), US 4.1.1 (yêu cầu SC chưa phân công/khẩn cấp), US 4.2.1 (bảo trì định kỳ đến hạn), US 3.1.1 (thiết bị quá hạn mượn), US 6.1.1 (đề xuất thanh lý), US 5.1.1 (kế hoạch mua sắm), US 2.2.4 (kết quả kiểm kê chờ xác nhận) |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
 | **Ghi chú** | BR1: tối đa 10 mục hiển thị, có "Xem thêm"; BR2: mục tự biến mất khi xử lý xong (real-time); BR3: gộp luôn các mục "chờ phê duyệt" (đặt phòng đặc biệt, kiểm kê, mua sắm, thanh lý) vào cùng danh sách này vì không còn bước chuyển giao cho vai trò khác; BR4: bao gồm cả các yêu cầu chưa nhập hộ (đặt phòng/mượn thiết bị/báo hỏng tiếp nhận qua kênh ngoài hệ thống nhưng chưa nhập vào hệ thống) nếu được ghi nhận nháp |
 
@@ -76,7 +77,7 @@ Là Admin trường (BGH trường), tôi muốn nhận cảnh báo sớm về c
 |---|---|
 | **Priority (MoSCoW)** | Should |
 | **Estimate** | 8 SP |
-| **Dependency** | Phụ thuộc US 3.1.1 (mượn quá hạn), US 4.1.1 (yêu cầu SC khẩn cấp), US 2.2.1 (kiểm kê quá hạn), US 4.2.1 (bảo trì định kỳ quá hạn), US 2.1.2 (khấu hao tài sản) |
+| **Dependency** | Phụ thuộc US 3.1.1 (mượn quá hạn), US 4.1.1 (yêu cầu SC khẩn cấp), US 2.2.4 (kiểm kê quá hạn chờ xác nhận), US 4.2.1 (bảo trì định kỳ quá hạn), US 2.1.2 (khấu hao tài sản) |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
 | **Ghi chú** | BR1: cảnh báo Đỏ không thể dismiss; BR2: badge số lượng cảnh báo trên menu CSVC |
 
@@ -190,7 +191,7 @@ Là Admin trường (BGH trường), tôi muốn hủy lịch đặt phòng (the
 
 ### 3.1. Epic 2.1: Danh mục Tài sản
 
-Là Admin trường (BGH trường), tôi muốn quản lý toàn bộ tài sản, thiết bị của trường để theo dõi vòng đời và giá trị.
+Là Admin trường (BGH trường), tôi muốn quản lý toàn bộ tài sản, thiết bị của trường để theo dõi vòng đời và giá trị. Mỗi tài sản khai báo là một **mã lô/loại** (VD: "Bộ bàn ghế học sinh"), gồm N **đơn vị vật lý** cụ thể — mỗi đơn vị có mã đơn vị riêng, 1 mã QR riêng, trạng thái và giá trị còn lại theo dõi độc lập, phục vụ kiểm kê quét từng cái (Epic 2.2).
 
 #### 3.1.1. User stories
 
@@ -203,21 +204,21 @@ Là Admin trường (BGH trường), tôi muốn xem danh sách tài sản, đ�
 | **Estimate** | 3 SP |
 | **Dependency** | Không (nền tảng của Epic 2.1) |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
-| **Ghi chú** | Hỗ trợ lọc loại/phòng/trạng thái và xuất Excel theo bộ lọc hiện tại |
+| **Ghi chú** | Hỗ trợ tìm theo mã tài sản/tên/mã đơn vị/seri, lọc theo loại/trạng thái và xuất Excel theo bộ lọc hiện tại (xuất theo từng đơn vị, không theo từng dòng tài sản) |
 
 **US 2.1.2 — Thêm mới tài sản**
-Là Admin trường (BGH trường), tôi muốn nhập tài sản mới vào hệ thống, để có thể theo dõi từ lúc mua về.
+Là Admin trường (BGH trường), tôi muốn nhập tài sản mới vào hệ thống theo hình thức quản lý (số lượng hoặc số seri), để có thể theo dõi từ lúc mua về đến từng đơn vị vật lý.
 
 | | |
 |---|---|
 | **Priority (MoSCoW)** | Must |
-| **Estimate** | 5 SP |
+| **Estimate** | 8 SP |
 | **Dependency** | US 2.1.1, US 1.1.1 (chọn vị trí đặt = phòng) |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
-| **Ghi chú** | BR1: mã tài sản duy nhất; BR2: Giá trị còn lại = Nguyên giá khi tạo mới, tự tính khấu hao theo thời gian. Liên quan US 5.2.1 (tự động tạo khi nhập kho) |
+| **Ghi chú** | BR1: mã tài sản duy nhất; BR2: chọn hình thức quản lý — "Theo số lượng" (hệ thống tự sinh mã đơn vị theo số lượng nhập) hoặc "Theo số seri" (nhập danh sách seri, không trùng nhau và không trùng seri đã có trong hệ thống); BR3: mỗi đơn vị sinh ra tự động có 1 mã QR riêng, giá trị còn lại ban đầu = Đơn giá. Liên quan US 5.2.1 (tự động tạo khi nhập kho) |
 
 **US 2.1.3 — Cập nhật thông tin tài sản**
-Là Admin trường (BGH trường), tôi muốn cập nhật thông tin tài sản, để có thể đảm bảo dữ liệu chính xác theo thực tế.
+Là Admin trường (BGH trường), tôi muốn cập nhật thông tin tài sản và số lượng đơn vị, để có thể đảm bảo dữ liệu chính xác theo thực tế.
 
 | | |
 |---|---|
@@ -225,24 +226,79 @@ Là Admin trường (BGH trường), tôi muốn cập nhật thông tin tài s�
 | **Estimate** | 5 SP |
 | **Dependency** | US 2.1.1, US 2.1.2 |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
-| **Ghi chú** | Luồng trạng thái: Đang dùng → Hỏng → Đang sửa → Đang dùng / Thanh lý. BR1: mã tài sản không sửa sau khi tạo; BR2: ghi log đầy đủ mọi thay đổi trạng thái |
+| **Ghi chú** | Luồng trạng thái theo từng đơn vị: Đang dùng → Hỏng → Đang sửa → Đang dùng / Thanh lý. BR1: mã tài sản và hình thức quản lý không sửa được sau khi tạo; BR2: với tài sản "Theo số lượng", tăng số lượng tự sinh thêm đơn vị + mã QR mới, giảm số lượng chỉ được bớt đơn vị đang "Đang dùng" (chưa có lịch sử Hỏng/Đang sửa/Thanh lý); BR3: ghi log đầy đủ mọi thay đổi trạng thái |
+
+**US 2.1.4 — Quản lý đơn vị & mã QR của tài sản**
+Là Admin trường (BGH trường), tôi muốn xem, cập nhật trạng thái/giá trị còn lại và in mã QR cho từng đơn vị (hoặc nhiều đơn vị cùng lúc) của một tài sản, để có thể dán mã QR phục vụ kiểm kê và quản lý theo từng đơn vị vật lý thực tế.
+
+| | |
+|---|---|
+| **Priority (MoSCoW)** | Should |
+| **Estimate** | 8 SP |
+| **Dependency** | US 2.1.2 |
+| **Nguồn / Stakeholder** | Admin trường (BGH trường) |
+| **Ghi chú** | BR1: chọn nhiều đơn vị để chuyển trạng thái hàng loạt hoặc in mã QR hàng loạt; BR2: in mã QR cho 1 đơn vị, nhiều đơn vị đã chọn, hoặc toàn bộ đơn vị của tài sản |
 
 ### 3.2. Epic 2.2: Kiểm kê Tài sản
 
-Đối chiếu định kỳ số liệu sổ sách với thực tế thông qua các đợt kiểm kê (chi tiết ở US 2.2.1 bên dưới).
+Đối chiếu định kỳ số liệu sổ sách với thực tế thông qua các đợt kiểm kê, có hội đồng kiểm kê phụ trách và vòng lặp từ chối/kiểm kê lại nếu kết quả chưa đạt (chi tiết ở US 2.2.1 – US 2.2.5 bên dưới).
 
 #### 3.2.1. User stories
 
 **US 2.2.1 — Tạo đợt kiểm kê**
-Là Admin trường (BGH trường), tôi muốn tạo đợt kiểm kê, để có thể bắt đầu quy trình đếm và đối chiếu tài sản thực tế.
+Là Admin trường (BGH trường), tôi muốn tạo đợt kiểm kê với phạm vi, thời gian và hội đồng kiểm kê, để có thể bắt đầu quy trình đếm và đối chiếu tài sản thực tế.
+
+| | |
+|---|---|
+| **Priority (MoSCoW)** | Should |
+| **Estimate** | 8 SP |
+| **Dependency** | US 2.1.1 (danh mục tài sản) |
+| **Nguồn / Stakeholder** | Admin trường (BGH trường) |
+| **Ghi chú** | BR1: mã đợt kiểm kê duy nhất toàn hệ thống; BR2: phạm vi chọn "Toàn trường" hoặc theo phòng cụ thể (chọn nhiều); BR3: hội đồng kiểm kê bắt buộc có ít nhất 1 thành viên và đúng 1 người giữ vai trò "Trưởng ban"; BR4: đợt mới tạo ở trạng thái "Đang chuẩn bị", chỉnh sửa được tự do cho đến khi bấm "Bắt đầu kiểm kê" |
+
+**US 2.2.2 — Bắt đầu kiểm kê & nhập kết quả thực tế**
+Là Admin trường (BGH trường), tôi muốn bắt đầu đợt kiểm kê và nhập số lượng thực tế (sử dụng được / hỏng / mất / thừa) cho từng tài sản trong phạm vi, để có thể ghi nhận đúng hiện trạng đếm được.
 
 | | |
 |---|---|
 | **Priority (MoSCoW)** | Should |
 | **Estimate** | 13 SP |
-| **Dependency** | US 2.1.1 (danh mục tài sản) |
+| **Dependency** | US 2.2.1 |
+| **Nguồn / Stakeholder** | Admin trường (BGH trường), hội đồng kiểm kê |
+| **Ghi chú** | BR1: bấm "Bắt đầu kiểm kê" chuyển đợt từ "Đang chuẩn bị" sang "Đang kiểm kê", tài sản trong phạm vi bị khóa không cho đề xuất thanh lý (US 6.1.1); BR2: số liệu "Trước kiểm kê" (sử dụng được/hỏng/mất) suy ra tự động từ trạng thái hiện tại của các đơn vị thuộc tài sản, không nhập tay; BR3: "Sau kiểm kê" nhập 4 chỉ tiêu — sử dụng được, hỏng, mất, thừa; BR4: có nút "Lưu tạm" để lưu nháp giữa chừng mà chưa gửi duyệt |
+
+**US 2.2.3 — Hoàn tất kiểm kê & xem báo cáo chênh lệch**
+Là Admin trường (BGH trường), tôi muốn hoàn tất nhập kết quả và gửi duyệt, để hệ thống tự tính chênh lệch giữa số liệu trước/sau kiểm kê.
+
+| | |
+|---|---|
+| **Priority (MoSCoW)** | Should |
+| **Estimate** | 5 SP |
+| **Dependency** | US 2.2.2 |
 | **Nguồn / Stakeholder** | Admin trường (BGH trường) |
-| **Ghi chú** | BR1: tài sản trong phạm vi kiểm kê không được thanh lý trong thời gian kiểm kê; BR2: kết quả do Admin trường (BGH trường) tự xác nhận để có hiệu lực chính thức (không qua bước duyệt cấp trên riêng). Bao gồm cả bước phân công, nhập kết quả, xuất biên bản Excel |
+| **Ghi chú** | BR1: bấm "Hoàn tất, gửi duyệt" chuyển đợt sang "Chờ xác nhận", khóa không cho sửa kết quả tiếp; BR2: chênh lệch = (số liệu sau kiểm kê) trừ (số liệu trước kiểm kê), hiển thị màu theo dấu âm/dương; BR3: xuất Excel phiếu kiểm kê chi tiết theo từng tài sản (trước/sau/chênh lệch) |
+
+**US 2.2.4 — Xác nhận hoặc từ chối kết quả kiểm kê**
+Là Admin trường (BGH trường), tôi muốn xác nhận hoặc từ chối kết quả kiểm kê đã gửi duyệt, để có thể đảm bảo số liệu chính thức trước khi đóng đợt.
+
+| | |
+|---|---|
+| **Priority (MoSCoW)** | Should |
+| **Estimate** | 5 SP |
+| **Dependency** | US 2.2.3 |
+| **Nguồn / Stakeholder** | Admin trường (BGH trường) |
+| **Ghi chú** | BR1: xác nhận → đợt chuyển "Đã xác nhận", có hiệu lực chính thức, không qua bước duyệt cấp trên riêng; BR2: từ chối bắt buộc nhập lý do, đợt chuyển sang "Từ chối" (xem US 2.2.5 để kiểm kê lại) |
+
+**US 2.2.5 — Kiểm kê lại sau khi bị từ chối**
+Là Admin trường (BGH trường), tôi muốn đưa đợt kiểm kê bị từ chối quay lại trạng thái đang kiểm kê, để hội đồng có thể bổ sung/chỉnh sửa và nộp lại kết quả.
+
+| | |
+|---|---|
+| **Priority (MoSCoW)** | Could |
+| **Estimate** | 3 SP |
+| **Dependency** | US 2.2.4 |
+| **Nguồn / Stakeholder** | Admin trường (BGH trường) |
+| **Ghi chú** | BR1: đợt "Từ chối" bấm "Kiểm kê lại" → chuyển về "Đang kiểm kê", xóa lý do từ chối, giữ nguyên kết quả đã nhập trước đó để chỉnh sửa tiếp (không nhập lại từ đầu) |
 
 ---
 
@@ -442,7 +498,7 @@ Là Admin trường (BGH trường), tôi muốn xem chi phí và tần suất b
 | Small | Đủ nhỏ để xong trong 1 sprint? | ☐ |
 | Testable | Có thể viết acceptance criteria kiểm chứng được? | ☐ |
 
-> **Lưu ý riêng cho bộ story này:** US 2.2.1, US 4.1.1, US 5.1.1, US 6.1.1 có estimate lớn (8–13 SP) vì gộp nhiều bước quy trình (tạo → phân công → xử lý → phê duyệt) trong 1 story — khi refine nên cân nhắc tách nhỏ thêm theo tiêu chí **Small** trước khi đưa vào sprint.
+> **Lưu ý riêng cho bộ story này:** US 4.1.1, US 5.1.1, US 6.1.1 có estimate lớn (8–13 SP) vì gộp nhiều bước quy trình (tạo → phân công → xử lý → phê duyệt) trong 1 story — khi refine nên cân nhắc tách nhỏ thêm theo tiêu chí **Small** trước khi đưa vào sprint. Riêng Epic 2.2 (Kiểm kê Tài sản) đã được tách thành 5 story nhỏ hơn (US 2.2.1–2.2.5) theo đúng tiêu chí Small.
 
 ## Phụ lục B — Definition of Ready
 
