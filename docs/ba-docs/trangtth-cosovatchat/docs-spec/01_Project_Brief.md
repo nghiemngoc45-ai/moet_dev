@@ -20,6 +20,7 @@
 | v0.1 | 23/06/2026 | Trang | Khởi tạo Project Brief dựa trên tài liệu PTKT Cơ sở vật chất v1.0 |
 | v0.2 | 01/07/2026 | Trang | Đồng bộ lại còn 3 stakeholder chính: gộp Admin CSVC + BGH thành 1 vai trò "Admin trường (BGH trường)" (đơn giản hóa, bỏ bước duyệt cấp cao riêng); bỏ Kế toán, Kỹ thuật viên sửa chữa khỏi bảng Stakeholders |
 | v0.3 | 01/07/2026 | Trang | Thu hẹp phạm vi: hệ thống chỉ có 1 vai trò tài khoản là Admin trường. Giáo viên/Học sinh không còn là actor hệ thống — mọi yêu cầu của họ (đặt phòng, mượn/trả thiết bị, báo hỏng) được Admin trường tiếp nhận qua kênh ngoài hệ thống và nhập hộ vào hệ thống |
+| v0.4 | 02/07/2026 | Trang | Đồng bộ theo code đã triển khai module Tài sản/Kiểm kê (`asset-catalog.tsx`, `asset-inventory.tsx`): cập nhật bước "Quản lý tài sản" (mô hình Tài sản + Đơn vị vật lý/mã QR) và "Kiểm kê định kỳ" (bổ sung hội đồng kiểm kê, vòng lặp xác nhận/từ chối) ở mục 7.2; bổ sung thuật ngữ mới ở mục 9 |
 
 ---
 
@@ -115,7 +116,7 @@ Toàn bộ nghiệp vụ được số hóa trên hệ thống Moet_CSVC với l
 | 1 | Đăng nhập & xem Dashboard | Hệ thống hiển thị KPI, việc cần làm, cảnh báo | Admin trường (BGH trường) | Real-time, action-oriented |
 | 2 | Đặt phòng | Giáo viên yêu cầu đặt phòng qua kênh ngoài hệ thống (gặp trực tiếp/điện thoại) → Admin trường nhập hộ lịch; phòng thường tự xác nhận, phòng đặc biệt Admin trường tự duyệt | Admin trường (BGH trường), nhập hộ theo yêu cầu của Giáo viên | Ref US 1.2.1–1.2.4 |
 | 3 | Quản lý tài sản | Admin trường (BGH trường) thêm/cập nhật tài sản, theo dõi vị trí, trạng thái, giá trị còn lại | Admin trường (BGH trường) | Ref US 2.1.1–2.1.3 |
-| 4 | Kiểm kê định kỳ | Tạo đợt kiểm kê → phân công → nhập kết quả thực tế → báo cáo chênh lệch → xác nhận hoàn tất | Admin trường (BGH trường) | Ref US 2.2.1 |
+| 4 | Kiểm kê định kỳ | Tạo đợt kiểm kê (kèm hội đồng kiểm kê) → bắt đầu, nhập kết quả thực tế → hoàn tất, xem báo cáo chênh lệch → xác nhận hoặc từ chối (kiểm kê lại nếu bị từ chối) | Admin trường (BGH trường) | Ref US 2.2.1–2.2.5 |
 | 5 | Mượn/trả thiết bị | Giáo viên/Học sinh yêu cầu mượn qua kênh ngoài hệ thống → Admin trường nhập phiếu mượn, xác nhận cấp → sử dụng → ghi nhận trả | Admin trường (BGH trường), nhập hộ theo yêu cầu của Giáo viên/Học sinh | Ref US 3.1.1–3.1.2 |
 | 6 | Báo hỏng & sửa chữa | Giáo viên/Học sinh báo hỏng qua kênh ngoài hệ thống → Admin trường tạo yêu cầu → phân công kỹ thuật viên → cập nhật tiến độ → xác nhận hoàn thành → đánh giá | Admin trường (BGH trường) → Kỹ thuật viên (phân công nội bộ) | Ref US 4.1.1–4.1.2 |
 | 7 | Bảo trì định kỳ | Lập lịch theo tần suất → hệ thống nhắc hạn → ghi nhận kết quả thực hiện | Admin trường (BGH trường) | Ref US 4.2.1 |
@@ -145,17 +146,20 @@ Toàn bộ nghiệp vụ được số hóa trên hệ thống Moet_CSVC với l
 | SLA (Service Level Agreement) | Ngưỡng thời gian cam kết xử lý, ví dụ: yêu cầu sửa chữa "Khẩn cấp" phải phân công trong vòng 2 tiếng |
 | Soft delete | Cơ chế chuyển trạng thái (VD: "Đóng cửa", "Đã thanh lý") thay vì xóa vật lý dữ liệu đã có lịch sử |
 | Escalate | Tự động nâng mức ưu tiên/cảnh báo nổi bật trên Dashboard của Admin trường (BGH trường) khi một ngưỡng thời gian xử lý bị vượt quá |
-| Giá trị còn lại | Nguyên giá tài sản trừ đi khấu hao lũy kế tính theo thời gian khấu hao đã cấu hình |
+| Giá trị còn lại | Giá trị hiện tại của một đơn vị tài sản, ban đầu = Đơn giá lúc tạo. Hệ thống hiện chưa tự động tính khấu hao theo thời gian — giá trị này do Admin trường tự cập nhật thủ công (US 2.1.4) |
 | Đề xuất mua sắm | Yêu cầu mua tài sản/thiết bị mới do một bộ phận gửi lên, được Admin trường (BGH trường) tổng hợp thành kế hoạch và tự phê duyệt |
 | Đề xuất thanh lý | Yêu cầu loại bỏ tài sản hết khấu hao hoặc hỏng không sửa được, cần Admin trường (BGH trường) phê duyệt trước khi thực hiện |
 | Nhập hộ (Proxy entry) | Admin trường (BGH trường) — vai trò duy nhất có tài khoản — thực hiện thao tác trên hệ thống thay cho Giáo viên/Học sinh, dựa trên yêu cầu tiếp nhận qua kênh ngoài hệ thống (gặp trực tiếp, điện thoại, sổ tay...) |
+| Đơn vị (tài sản) | Một đơn vị vật lý cụ thể thuộc một Tài sản (mã lô/loại) — VD tài sản "Bộ bàn ghế học sinh" gồm 45 đơn vị. Mỗi đơn vị có mã riêng, 1 mã QR riêng, trạng thái và giá trị còn lại theo dõi độc lập |
+| Hình thức quản lý | Cách một Tài sản sinh ra các Đơn vị con: "Theo số lượng" (mã đơn vị tự sinh dạng số thứ tự) hoặc "Theo số seri" (mã đơn vị = số seri thật do Admin trường nhập). Khóa sau khi tạo tài sản |
+| Hội đồng kiểm kê | Nhóm nhân sự nội bộ (không cần tài khoản riêng) được phân công thực hiện một đợt kiểm kê, gồm nhiều thành viên và đúng 1 Trưởng ban |
 
 ## 10. Câu hỏi mở / cần làm rõ
 
 | # | Câu hỏi | Người trả lời | Trạng thái |
 |---|---|---|---|
 | 1 | ~~Học sinh "mượn thiết bị có giới hạn" — giới hạn cụ thể là gì?~~ | Admin trường (BGH trường) | Đã giải quyết (v0.3): Học sinh không phải actor hệ thống — mọi yêu cầu mượn thiết bị (Giáo viên lẫn Học sinh) đều do Admin trường nhập hộ theo cùng 1 luồng; giới hạn cụ thể do Admin trường tự áp dụng ngoài hệ thống khi tiếp nhận yêu cầu |
-| 2 | Công thức tính khấu hao tài sản (đường thẳng theo năm hay theo tháng?) và cách xử lý khi tài sản được chuyển phòng giữa kỳ khấu hao? | Admin trường (BGH trường) | Mở |
+| 2 | Công thức tính khấu hao tài sản (đường thẳng theo năm hay theo tháng?) và cách xử lý khi tài sản được chuyển phòng giữa kỳ khấu hao? | Admin trường (BGH trường) | Mở — hiện tại (v0.4) hệ thống chưa tự động tính khấu hao theo thời gian, "Giá trị còn lại" là trường nhập/sửa thủ công theo từng đơn vị; cần chốt công thức nếu muốn tự động hóa ở giai đoạn sau |
 | 3 | Danh mục "Tòa nhà", "Nhà cung cấp", "Kỹ thuật viên xử lý" được quản lý ở module nào — có sẵn trong hệ thống chung hay cần xây mới trong CSVC? | Admin trường (BGH trường) / Đội kỹ thuật hệ thống | Mở |
 | 4 | Việc "phân công kỹ thuật viên xử lý" trong US 4.1.1 chỉ ghi nhận thông tin hay có tài khoản/portal riêng cho kỹ thuật viên để tự cập nhật tiến độ? | Admin trường (BGH trường) | Mở |
 | 5 | Ngưỡng NFR (hiệu năng, uptime) ở mục 8 là ước tính dựa trên quy mô trường học điển hình — cần xác nhận số liệu thực tế (số user đồng thời, số phòng/tài sản dự kiến) | BA / Khách hàng | Mở |
