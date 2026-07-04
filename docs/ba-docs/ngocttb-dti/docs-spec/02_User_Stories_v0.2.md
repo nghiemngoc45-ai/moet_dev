@@ -59,9 +59,9 @@
 | Priority (MoSCoW) | *Should* |
 | :---- | :---- |
 | **Estimate** | *5 (story points)* |
-| **Dependency** | *Liên kết trạng thái với chức năng Thẩm định* |
-| **Nguồn / Stakeholder** | *Hiệu trưởng* |
-| **Ghi chú** | *Cần có thông báo hoặc tín hiệu cảnh báo đỏ trên giao diện chính.* |
+| **Dependency** | *Cần có dữ liệu lịch sử kết quả các đợt đánh giá trước* |
+| **Nguồn / Stakeholder** | *Cán bộ quản lý* |
+| **Ghi chú** | *Hiển thị dạng biểu đồ đường (line chart) qua các năm, mặc định 3 năm gần nhất* |
 
 #### **US 1.1.1.4**
 
