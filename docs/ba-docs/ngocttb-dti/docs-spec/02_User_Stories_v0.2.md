@@ -1,16 +1,16 @@
-# **User Stories** 
+**User Stories **
 
 \[Phần mềm DTI\] — \[Module\]
 
 | Mã dự án | *MOETADMIN* |
 | :---- | :---- |
 | **Phiên bản** | *v0.1* |
-| **Ngày** | *\[01/07/2026\]* |
+| **Ngày** | *\[02/07/2026\]* |
 | **BA phụ trách** | *\[ngocttb\]* |
 | **Người review** | *\[Tên\]* |
 | **Trạng thái review** | *\[Chưa review/Đã review\]* |
 
-| *Định dạng user story:  “Là \[vai trò\], tôi muốn \[mục tiêu\] để có thể \[lợi ích\].” — mỗi story phải đạt cả 6 tiêu chí INVEST (xem checklist cuối tài liệu).* |
+| *Định dạng user story: * “*Là \[vai trò\], tôi muốn \[mục tiêu\] để có thể \[lợi ích\].” — mỗi story phải đạt cả 6 tiêu chí INVEST (xem checklist cuối tài liệu).* |
 | :---- |
 
 ## **Lịch sử thay đổi**
@@ -19,6 +19,8 @@
 | :---- | :---- | :---- | :---- |
 |  |  |  |  |
 |  |  |  |  |
+
+# 
 
 # **1\. Theme 1: Quản lý Báo cáo Tổng quan (Dashboard)**
 
@@ -37,7 +39,7 @@
 | **Estimate** | *5 (story points)* |
 | **Dependency** | *Không* |
 | **Nguồn / Stakeholder** | *Ban giám hiệu (BGH) nhà trường* |
-| **Ghi chú** | *Gợi ý: có thể hiển thị dạng biểu đồ Radar/Cột trực quan so sánh giữa điểm tối đa và điểm tự chấm hiện tại. Phân tách rõ 2 nhóm tiêu chí: Dạy học và Quản trị.*  |
+| **Ghi chú** | *Gợi ý: có thể hiển thị dạng biểu đồ Radar/Cột trực quan so sánh giữa điểm tối đa và điểm tự chấm hiện tại. Phân tách rõ 2 nhóm tiêu chí: Dạy học và Quản trị. * |
 
 #### **US 1.1.1.2**
 
@@ -52,6 +54,17 @@
 
 #### **US 1.1.1.3**
 
+*Là cán bộ quản lý, tôi muốn so sánh điểm số/mức xếp loại giữa các năm/đợt trước, để tôi thấy được xu hướng tiến bộ hoặc thụt lùi theo thời gian của trường học.*
+
+| Priority (MoSCoW) | *Should* |
+| :---- | :---- |
+| **Estimate** | *5 (story points)* |
+| **Dependency** | *Liên kết trạng thái với chức năng Thẩm định* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Cần có thông báo hoặc tín hiệu cảnh báo đỏ trên giao diện chính.* |
+
+#### **US 1.1.1.4**
+
 *Là Hiệu trưởng, tôi muốn được cảnh báo các tiêu chí sắp đến hạn chót báo cáo hoặc đang bị cấp trên đánh giá "Không đạt" để kịp thời xử lý.*
 
 | Priority (MoSCoW) | *Should* |
@@ -61,7 +74,22 @@
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Cần có thông báo hoặc tín hiệu cảnh báo đỏ trên giao diện chính.* |
 
-# **2\. Theme : Quản lý hội đồng và Kế hoạch tự đánh giá** 
+## **1.2. Epic 1.2: Sơ đồ trực quan và tài liệu nghiệp vụ **
+
+### **1.2.1. User stories**
+
+**US 1.2.1.1**
+
+*Là người dùng hệ thống, tôi muốn xem quy trình đánh giá thông qua sơ đồ trực quan và các tài liệu liên quan, để tôi nắm rõ hơn về yêu cầu nghiệp vụ và cách sử dụng hệ thống mà không cần người hỗ trợ trực tiếp. *
+
+| Priority (MoSCoW) | *Must* |
+| :---- | :---- |
+| **Estimate** | *3 (story points)* |
+| **Dependency** | *Không* |
+| **Nguồn / Stakeholder** | *Người dùng cấp trường* |
+| **Ghi chú** | *Tích hợp sơ đồ flow-chart có thể click vào để xem giải thích chi tiết từng bước.* |
+
+# **2\. Theme 2: Quản lý hội đồng và Kế hoạch tự đánh giá**
 
 ## **2.1. Epic 2.1: Thành lập Hội đồng Tự đánh giá**
 
@@ -69,7 +97,7 @@
 
 **US 2.1.1.1**
 
-*Là một Hiệu trưởng, tôi muốn thành lập Hội đồng Tự đánh giá của trường, để có thể lưu trữ và quản lý tập trung danh sách nhân sự tham gia đánh giá theo từng đợt.*  
+*Là một Hiệu trưởng, tôi muốn thành lập Hội đồng Tự đánh giá của trường, để có thể lưu trữ và quản lý tập trung danh sách nhân sự tham gia đánh giá theo từng đợt.*
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -80,7 +108,7 @@
 
 **US 2.1.1.2**
 
-*Là một Hiệu trưởng, tôi muốn phân công các thành viên trong hội đồng phụ trách từng tiêu chuẩn cụ thể, để công việc và trách nhiệm được phân bổ rõ ràng, tránh chồng chéo.*   
+*Là một Hiệu trưởng, tôi muốn phân công các thành viên trong hội đồng phụ trách từng tiêu chuẩn cụ thể, để công việc và trách nhiệm được phân bổ rõ ràng, tránh chồng chéo.*
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -91,12 +119,12 @@
 
 **US 2.1.1.3**
 
-*Là một Chủ tịch Hội đồng, tôi muốn xem bảng theo dõi tiến độ tự đánh giá của từng thành viên theo tiêu chuẩn được giao, để tôi đôn đốc đúng người đúng việc.*  
+*Là một Chủ tịch Hội đồng, tôi muốn xem bảng theo dõi tiến độ tự đánh giá của từng thành viên theo tiêu chuẩn được giao, để tôi đôn đốc đúng người đúng việc.  *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
 | **Estimate** | *5 (story points)* |
-| **Dependency** | *US 2.1.1.1*  |
+| **Dependency** | *US 2.1.1.1 * |
 | **Nguồn / Stakeholder** | *Chủ tịch Hội đồng* |
 | **Ghi chú** | *Hiển thị dạng bảng (Table) hoặc thanh tiến độ (Progress bar) theo từng cá nhân.* |
 
@@ -104,18 +132,18 @@
 
 ### **2.2.1. User stories**
 
-**US 2.2.1.1.**
+**US 2.2.1.1**
 
-*Là một Cán bộ phụ trách, tôi muốn khởi tạo kế hoạch tự đánh giá kiểm định, để thiết lập khung thời gian triển khai đo lường kiểm định trong toàn trường .*  
+*Là một Cán bộ phụ trách, tôi muốn khởi tạo kế hoạch tự đánh giá kiểm định, để thiết lập khung thời gian triển khai đo lường kiểm định trong toàn trường .  *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
 | **Estimate** | *3 (story points)* |
-| **Dependency** | *Không*  |
+| **Dependency** | *Không * |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Form nhập liệu bao gồm: Tên kế hoạch tự đánh giá DTI, Năm đánh giá, Ngày bắt đầu, Ngày kết thúc thu thập dữ liệu và trạng thái. Cho phép Xem/Sửa/Xóa khi kế hoạch ở trạng thái Dự thảo.* |
 
-# **3\. Theme 3: Quản lý tự đánh giá** 
+# **3\. Theme 3: Quản lý tự đánh giá**
 
 ## **3.1. Epic 3.1: Thực hiện tự đánh giá**
 
@@ -132,7 +160,7 @@
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Gợi ý: Thiết kế giao diện cần thiết kế dạng cây (tree-view) để dễ thao tác.* |
 
-**US 3.1.1.2** 
+**US 3.1.1.2 **
 
 *Là một Cán bộ phụ trách, tôi muốn hệ thống tự động tính toán tổng điểm và xếp loại mức độ chuyển đổi số của trường ngay sau khi nhập liệu, để giảm thiểu sai sót tính toán thủ công.*
 
@@ -143,7 +171,7 @@
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Cập nhật tất cả trạng thái Đạt/Không đạt của các tiêu chí để tính ra điểm số tổng và phân loại đánh giá từ Mức 1 đến Mức 4\.* |
 
-**US 3.1.1.3** 
+**US 3.1.1.3 **
 
 *Là cán bộ phụ trách, tôi muốn xem các hướng dẫn chi tiết đính kèm ngay tại mỗi tiêu chí trong quá trình tự đánh giá, để tôi hiểu rõ cách chấm điểm mà không bị sai lệch so với yêu cầu.*
 
@@ -156,7 +184,7 @@
 
 **US 3.1.1.4**
 
-*Là một Cán bộ phụ trách, tôi muốn nhập nhận xét mô tả điểm mạnh và điểm yếu cho từng tiêu chí, để báo cáo tự đánh giá phản ánh đúng thực trạng theo yêu cầu của Bộ GD&ĐT.* 
+*Là một Cán bộ phụ trách, tôi muốn nhập nhận xét mô tả điểm mạnh và điểm yếu cho từng tiêu chí, để báo cáo tự đánh giá phản ánh đúng thực trạng theo yêu cầu của Bộ GD&ĐT. *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -191,7 +219,7 @@
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Khóa (Lock) dữ liệu, không cho phép sửa đổi sau khi đã gửi báo cáo thành công.* |
 
-# **4\. Theme 4: Quản lý minh chứng** 
+# **4\. Theme 4: Quản lý minh chứng **
 
 ## **4.1. Epic 4.1: Quản lý tài liệu minh chứng**
 
@@ -199,7 +227,7 @@
 
 **US 4.1.1.1**
 
-*Là cán bộ phụ trách, tôi muốn tải lên các tài liệu minh chứng của đơn vị vào hệ thống, để lưu trữ và số hóa toàn bộ hồ sơ mà không lo thất lạc bản cứng.*     
+*Là cán bộ phụ trách, tôi muốn tải lên các tài liệu minh chứng của đơn vị vào hệ thống, để lưu trữ và số hóa toàn bộ hồ sơ mà không lo thất lạc bản cứng.     *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -210,7 +238,7 @@
 
 **US 4.1.1.2**
 
-*Là một Cán bộ phụ trách, tôi muốn tìm kiếm minh chứng theo từ khóa, tiêu chuẩn, tiêu chí hoặc năm học, để tra cứu nhanh tài liệu.*     
+*Là một Cán bộ phụ trách, tôi muốn tìm kiếm minh chứng theo từ khóa, tiêu chuẩn, tiêu chí hoặc năm học, để tra cứu nhanh tài liệu.     *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -221,7 +249,7 @@
 
 **US 4.1.1.3**
 
-*Là cán bộ phụ trách, tôi muốn xem danh sách thống kê các minh chứng còn thiếu theo từng chỉ số chưa đạt hoặc chưa có minh chứng, để biết cần bổ sung tài liệu gì.*     
+*Là cán bộ phụ trách, tôi muốn xem danh sách thống kê các minh chứng còn thiếu theo từng chỉ số chưa đạt hoặc chưa có minh chứng, để biết cần bổ sung tài liệu gì.     *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -232,7 +260,7 @@
 
 **US 4.1.1.4**
 
-*Là cán bộ phụ trách, tôi muốn sử dụng các tài liệu minh chứng đã tải lên vào các tiêu chí tương ứng trong biểu mẫu tự đánh giá, để chứng minh tính xác thực cho điểm số trường đã chấm.*     
+*Là cán bộ phụ trách, tôi muốn sử dụng các tài liệu minh chứng đã tải lên vào các tiêu chí tương ứng trong biểu mẫu tự đánh giá, để chứng minh tính xác thực cho điểm số trường đã chấm.     *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -243,7 +271,7 @@
 
 **US 4.1.1.5**
 
-*Là một Hiệu trưởng, tôi muốn phân quyền truy cập tài liệu minh chứng theo vai trò (thành viên hội đồng chỉ xem phần được phân công), để tài liệu nội bộ không bị truy cập trái thẩm quyền.*     
+*Là một Hiệu trưởng, tôi muốn phân quyền truy cập tài liệu minh chứng theo vai trò (thành viên hội đồng chỉ xem phần được phân công), để tài liệu nội bộ không bị truy cập trái thẩm quyền.     *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -251,6 +279,17 @@
 | **Dependency** | *Cấu trúc phân quyền Role-based* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Thiết lập quyền Xem/Thêm/Sửa/Xóa tài liệu.* |
+
+**US 4.1.1.6**
+
+*Là Hiệu trưởng, tôi muốn xem lịch sử ai đã sửa tiêu chí/minh chứng nào, khi nào, để có thể truy vết khi có tranh chấp hoặc khiếu nại.*     
+
+| Priority (MoSCoW) | *Must* |
+| :---- | :---- |
+| **Estimate** | *5 (story points)* |
+| **Dependency** | *Không* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Log nhật ký chỉnh sửa minh chứng, tài liệu* |
 
 # **5\. Theme 5: Quản lý người dùng**
 
@@ -260,7 +299,7 @@
 
 **US 5.1.1.1**
 
-*Là quản trị viên nội bộ của trường, tôi muốn hệ thống có chức năng đồng bộ thông tin tài khoản trực tiếp từ hệ sinh thái vnEdu, để tôi không phải tạo lại tài khoản thủ công cho từng giáo viên, nhân viên.*        
+*Là quản trị viên nội bộ của trường, tôi muốn hệ thống có chức năng đồng bộ thông tin tài khoản trực tiếp từ hệ sinh thái vnEdu, để tôi không phải tạo lại tài khoản thủ công cho từng giáo viên, nhân viên.        *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -271,7 +310,7 @@
 
 **US 5.1.1.2**
 
-*Là quản trị viên của trường, tôi muốn có quyền chỉnh sửa thông tin người dùng trên hệ thống, để đảm bảo dữ liệu của người dùng luôn được chính xác.*        
+*Là quản trị viên của trường, tôi muốn có quyền chỉnh sửa thông tin người dùng trên hệ thống, để đảm bảo dữ liệu của người dùng luôn được chính xác.        *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -282,12 +321,12 @@
 
 **US 5.1.1.3**
 
-*Là quản trị viên của trường, tôi muốn phân quyền cho các người dùng trên hệ thống (ví dụ: quyền nhập liệu, quyền duyệt, quyền xem), để đảm bảo dữ liệu tự đánh giá được bảo mật và đúng người phụ trách.*        
+*Là quản trị viên của trường, tôi muốn phân quyền cho các người dùng trên hệ thống (ví dụ: quyền nhập liệu, quyền duyệt, quyền xem), để đảm bảo dữ liệu tự đánh giá được bảo mật và đúng người phụ trách.        *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
 | **Estimate** | *5 (story points)* |
-| **Dependency** | *US 6.1.1.1* |
+| **Dependency** | *US 5.1.1.1* |
 | **Nguồn / Stakeholder** | *Quản trị viên CNTT* |
 | **Ghi chú** | *Phân quyền theo Role-based Access Control (RBAC)* |
 
@@ -299,7 +338,7 @@
 
 **US 6.1.1.1**
 
-*Là một Cán bộ phụ trách, tôi muốn hệ thống tự động tổng hợp và hiển thị bản dự thảo Báo cáo Tự đánh giá trực tiếp trên màn hình, để tôi có thể rà soát nhanh nội dung toàn bộ các tiêu chí trước khi xử lý ký duyệt.*      
+*Là một Cán bộ phụ trách, tôi muốn hệ thống tự động tổng hợp và hiển thị bản dự thảo Báo cáo Tự đánh giá trực tiếp trên màn hình, để tôi có thể rà soát nhanh nội dung toàn bộ các tiêu chí trước khi xử lý ký duyệt.      *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -310,7 +349,7 @@
 
 **US 6.1.1.2**
 
-*Là một Hiệu trưởng, tôi muốn xuất Báo cáo Tự đánh giá ra file Word/PDF đúng định dạng biểu mẫu Bộ GD&ĐT, để lưu trữ nội bộ và sử dụng khi cần thiết.*        
+*Là một Hiệu trưởng, tôi muốn xuất Báo cáo Tự đánh giá ra file Word/PDF đúng định dạng biểu mẫu Bộ GD&ĐT, để lưu trữ nội bộ và sử dụng khi cần thiết.        *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -325,7 +364,7 @@
 
 **US 6.2.1.1**
 
-*Là một Cán bộ trường, tôi muốn nhận thông báo khi Phòng GD&ĐT trả lại báo cáo yêu cầu bổ sung hoặc chỉnh sửa, để tôi kịp thời xử lý và gửi lại đúng hạn quy định.*       
+*Là một Cán bộ trường, tôi muốn nhận thông báo khi Phòng GD&ĐT trả lại báo cáo yêu cầu bổ sung hoặc chỉnh sửa, để tôi kịp thời xử lý và gửi lại đúng hạn quy định.       *
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
@@ -333,6 +372,8 @@
 | **Dependency** | *Tích hợp luồng phản hồi từ cấp Quản lý* |
 | **Nguồn / Stakeholder** | *Cán bộ trường* |
 | **Ghi chú** | *Cần hiển thị chi tiết lý do trả về/yêu cầu sửa đổi đính kèm từ Phòng GD&ĐT.* |
+
+# 
 
 # 
 
