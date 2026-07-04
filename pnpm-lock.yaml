@@ -12,226 +12,6 @@ importers:
         specifier: latest
         version: 2.10.1
 
-  react/apps/app-developer-portal:
-    dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-      clsx:
-        specifier: '*'
-        version: 2.1.1
-      lucide-react:
-        specifier: ^0.487.0
-        version: 0.487.0(react@18.3.1)
-      next:
-        specifier: ^15.1.0
-        version: 15.5.19(react-dom@18.3.1)(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-      tailwind-merge:
-        specifier: '*'
-        version: 3.6.0
-    devDependencies:
-      '@types/node':
-        specifier: ^20.19.0
-        version: 20.19.43
-      '@types/react':
-        specifier: ^18.2.48
-        version: 18.3.31
-      '@types/react-dom':
-        specifier: ^18.2.18
-        version: 18.3.7(@types/react@18.3.31)
-      autoprefixer:
-        specifier: ^10.4.23
-        version: 10.5.2(postcss@8.5.16)
-      eslint:
-        specifier: ^8.57.0
-        version: 8.57.1
-      eslint-config-next:
-        specifier: ^15.1.0
-        version: 15.5.19(eslint@8.57.1)(typescript@5.9.3)
-      postcss:
-        specifier: ^8.5.6
-        version: 8.5.16
-      tailwindcss:
-        specifier: ^3.4.19
-        version: 3.4.19
-      tailwindcss-animate:
-        specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@3.4.19)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-
-  react/apps/app-gov-portal:
-    dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-      clsx:
-        specifier: '*'
-        version: 2.1.1
-      lucide-react:
-        specifier: ^0.487.0
-        version: 0.487.0(react@18.3.1)
-      next:
-        specifier: ^15.1.0
-        version: 15.5.19(react-dom@18.3.1)(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-      tailwind-merge:
-        specifier: '*'
-        version: 3.6.0
-    devDependencies:
-      '@types/node':
-        specifier: ^20.19.0
-        version: 20.19.43
-      '@types/react':
-        specifier: ^18.2.48
-        version: 18.3.31
-      '@types/react-dom':
-        specifier: ^18.2.18
-        version: 18.3.7(@types/react@18.3.31)
-      autoprefixer:
-        specifier: ^10.4.23
-        version: 10.5.2(postcss@8.5.16)
-      eslint:
-        specifier: ^8.57.0
-        version: 8.57.1
-      eslint-config-next:
-        specifier: ^15.1.0
-        version: 15.5.19(eslint@8.57.1)(typescript@5.9.3)
-      postcss:
-        specifier: ^8.5.6
-        version: 8.5.16
-      tailwindcss:
-        specifier: ^3.4.19
-        version: 3.4.19
-      tailwindcss-animate:
-        specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@3.4.19)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-
-  react/apps/app-ioc-dashboard:
-    dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-      clsx:
-        specifier: '*'
-        version: 2.1.1
-      lucide-react:
-        specifier: ^0.487.0
-        version: 0.487.0(react@18.3.1)
-      next:
-        specifier: ^15.1.0
-        version: 15.5.19(react-dom@18.3.1)(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-      tailwind-merge:
-        specifier: '*'
-        version: 3.6.0
-    devDependencies:
-      '@types/node':
-        specifier: ^20.19.0
-        version: 20.19.43
-      '@types/react':
-        specifier: ^18.2.48
-        version: 18.3.31
-      '@types/react-dom':
-        specifier: ^18.2.18
-        version: 18.3.7(@types/react@18.3.31)
-      autoprefixer:
-        specifier: ^10.4.23
-        version: 10.5.2(postcss@8.5.16)
-      eslint:
-        specifier: ^8.57.0
-        version: 8.57.1
-      eslint-config-next:
-        specifier: ^15.1.0
-        version: 15.5.19(eslint@8.57.1)(typescript@5.9.3)
-      postcss:
-        specifier: ^8.5.6
-        version: 8.5.16
-      tailwindcss:
-        specifier: ^3.4.19
-        version: 3.4.19
-      tailwindcss-animate:
-        specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@3.4.19)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-
-  react/apps/app-marketplace:
-    dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-      clsx:
-        specifier: '*'
-        version: 2.1.1
-      lucide-react:
-        specifier: ^0.487.0
-        version: 0.487.0(react@18.3.1)
-      next:
-        specifier: ^15.1.0
-        version: 15.5.19(react-dom@18.3.1)(react@18.3.1)
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
-      tailwind-merge:
-        specifier: '*'
-        version: 3.6.0
-    devDependencies:
-      '@types/node':
-        specifier: ^20.19.0
-        version: 20.19.43
-      '@types/react':
-        specifier: ^18.2.48
-        version: 18.3.31
-      '@types/react-dom':
-        specifier: ^18.2.18
-        version: 18.3.7(@types/react@18.3.31)
-      autoprefixer:
-        specifier: ^10.4.23
-        version: 10.5.2(postcss@8.5.16)
-      eslint:
-        specifier: ^8.57.0
-        version: 8.57.1
-      eslint-config-next:
-        specifier: ^15.1.0
-        version: 15.5.19(eslint@8.57.1)(typescript@5.9.3)
-      postcss:
-        specifier: ^8.5.6
-        version: 8.5.16
-      tailwindcss:
-        specifier: ^3.4.19
-        version: 3.4.19
-      tailwindcss-animate:
-        specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@3.4.19)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-
   react/apps/app-school-portal:
     dependencies:
       '@emotion/react':
@@ -360,6 +140,9 @@ importers:
       next-themes:
         specifier: 0.4.6
         version: 0.4.6(react-dom@18.3.1)(react@18.3.1)
+      qrcode.react:
+        specifier: ^4.2.0
+        version: 4.2.0(react@18.3.1)
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -7811,7 +7594,6 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     dependencies:
       react: 18.3.1
-    dev: true
 
   /queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
@@ -8747,15 +8529,15 @@ packages:
     engines: {node: '>=14.0.0'}
     dev: true
 
-  /tldts-core@7.4.5:
-    resolution: {integrity: sha512-pGrwzZDvPwKe+7NNUqAunb6rqTfynr0VOUhCMdqbu5xlvNiszsAJygRzwvpVycdzejlbpY+SWJOn+s75Og7FEA==}
+  /tldts-core@7.4.6:
+    resolution: {integrity: sha512-TkQNGJIhlEphpHCjKodMTSe23egUZr/g+flI2qkLgiJ/maAzSgXypSLRTNH3nCmqgayEmtcJBiLcfODSAr1xoA==}
     dev: true
 
-  /tldts@7.4.5:
-    resolution: {integrity: sha512-RfEzKWcq5fHUOFq7J3rl3Oz6ylKGtcHqUznzj4EcXsxLSIjJcvpbXAQtWGeJQ0xKnimR5e0Cn+cn9TssfMzm+g==}
+  /tldts@7.4.6:
+    resolution: {integrity: sha512-rbP0Gyx8b3Ae9yO//CU2wbSnQNoQ66m1nJdSbSHmnwKwzkkz/u8mERYU8T2rmlmy+bJvRNn84yNCW8gYqox44Q==}
     hasBin: true
     dependencies:
-      tldts-core: 7.4.5
+      tldts-core: 7.4.6
     dev: true
 
   /to-regex-range@5.0.1:
@@ -8774,7 +8556,7 @@ packages:
     resolution: {integrity: sha512-LktZQb3IeoUWB9lqR5EWTHgW/VTITCXg4D21M+lvybRVdylLrRMnqaIONLVb5mav8vM19m44HIcGq4qASeu2Qw==}
     engines: {node: '>=16'}
     dependencies:
-      tldts: 7.4.5
+      tldts: 7.4.6
     dev: true
 
   /tr46@6.0.0:
