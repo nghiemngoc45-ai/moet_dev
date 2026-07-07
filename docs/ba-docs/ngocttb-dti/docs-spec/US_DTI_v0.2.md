@@ -22,6 +22,8 @@
 
 # 
 
+# 
+
 # **1\. Theme 1: Quản lý Báo cáo Tổng quan (Dashboard)**
 
 ## **1.1. Epic 1.1: Xem tổng quan tình hình kiểm định**
@@ -36,7 +38,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Không* |
 | **Nguồn / Stakeholder** | *Ban giám hiệu (BGH) nhà trường* |
 | **Ghi chú** | *Gợi ý: có thể hiển thị dạng biểu đồ Radar/Cột trực quan so sánh giữa điểm tối đa và điểm tự chấm hiện tại. Phân tách rõ 2 nhóm tiêu chí: Dạy học và Quản trị. * |
@@ -47,7 +49,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *Phụ thuộc dữ liệu từ US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *BGH nhà trường* |
 | **Ghi chú** | *Hiển thị phần trăm (%) tiến độ hoàn thành theo từng nhóm tiêu chí chính.* |
@@ -58,10 +60,10 @@
 
 | Priority (MoSCoW) | *Should* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Cần có dữ liệu lịch sử kết quả các đợt đánh giá trước* |
-| **Nguồn / Stakeholder** | *Cán bộ quản lý* |
-| **Ghi chú** | *Hiển thị dạng biểu đồ đường (line chart) qua các năm, mặc định 3 năm gần nhất* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Hiển thị dạng biểu đồ đường (line chart) qua các năm, mặc định 3 năm gần nhất.* |
 
 #### **US 1.1.1.4**
 
@@ -69,7 +71,7 @@
 
 | Priority (MoSCoW) | *Should* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Liên kết trạng thái với chức năng Thẩm định* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Cần có thông báo hoặc tín hiệu cảnh báo đỏ trên giao diện chính.* |
@@ -84,10 +86,10 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *Không* |
 | **Nguồn / Stakeholder** | *Người dùng cấp trường* |
-| **Ghi chú** | *Tích hợp sơ đồ flow-chart có thể click vào để xem giải thích chi tiết từng bước.* |
+| **Ghi chú** | *Tích hợp sơ đồ flowchart có thể click vào để xem giải thích chi tiết từng bước.* |
 
 # **2\. Theme 2: Quản lý hội đồng và Kế hoạch tự đánh giá**
 
@@ -101,8 +103,8 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
-| **Dependency** | *Đã đồng bộ dữ liệu người dùng (Epic 6.1)* |
+| **Estimate** | *5 SP* |
+| **Dependency** | *Đã đồng bộ dữ liệu người dùng (US 5.1.1.1)* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Chức năng cho phép thêm mới Hội đồng, chọn Chủ tịch, Thư ký và các thành viên từ danh sách nhân sự đã đồng bộ.* |
 
@@ -112,7 +114,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 2.1.1.1* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Gợi ý: Giao diện dạng ma trận hoặc danh sách cây tiêu chí, cho phép assign thành viên hội đồng vào từng tiêu chuẩn/tiêu chí tương ứng.* |
@@ -123,7 +125,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 2.1.1.1 * |
 | **Nguồn / Stakeholder** | *Chủ tịch Hội đồng* |
 | **Ghi chú** | *Hiển thị dạng bảng (Table) hoặc thanh tiến độ (Progress bar) theo từng cá nhân.* |
@@ -138,7 +140,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *Không * |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Form nhập liệu bao gồm: Tên kế hoạch tự đánh giá DTI, Năm đánh giá, Ngày bắt đầu, Ngày kết thúc thu thập dữ liệu và trạng thái. Cho phép Xem/Sửa/Xóa khi kế hoạch ở trạng thái Dự thảo.* |
@@ -155,7 +157,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *8 (story points)* |
+| **Estimate** | *8 SP* |
 | **Dependency** | *Dữ liệu cấu hình Bộ tiêu chí từ hệ thống* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Gợi ý: Thiết kế giao diện cần thiết kế dạng cây (tree-view) để dễ thao tác.* |
@@ -166,7 +168,7 @@
 
 | Priority (MoSCoW) | *Should* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Cập nhật tất cả trạng thái Đạt/Không đạt của các tiêu chí để tính ra điểm số tổng và phân loại đánh giá từ Mức 1 đến Mức 4\.* |
@@ -177,7 +179,7 @@
 
 | Priority (MoSCoW) | *Should* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Hướng dẫn hiển thị dạng tooltip hoặc popup cạnh mỗi tiêu chí.* |
@@ -188,7 +190,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Sử dụng trình soạn thảo văn bản cơ bản* |
@@ -199,7 +201,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Tích hợp ô nhập liệu trực tiếp ngay dưới phần đánh giá tiêu chí "Không đạt".* |
@@ -210,14 +212,38 @@
 
 **US 3.2.1.1**
 
+*Là một Hiệu trưởng, tôi muốn phê duyệt từng tiêu chuẩn đánh giá của các thành viên trước khi tổng hợp vào báo cáo chính thức, để báo cáo được đầy đủ và chính xác nhất.*
+
+| Priority (MoSCoW) | *Must* |
+| :---- | :---- |
+| **Estimate** | *4 SP* |
+| **Dependency** | *Epic 3.1* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Đây là bước "duyệt nội bộ" cấp Tiêu chuẩn, thực hiện TRƯỚC khi gửi báo cáo chính thức lên Phòng/Sở GD&ĐT (khác với US gửi báo cáo ra ngoài trường).  Sau khi 1 Tiêu chuẩn được duyệt, dữ liệu điểm số và minh chứng của Tiêu chuẩn đó bị khóa, thành viên phụ trách không thể sửa trừ khi Hiệu trưởng chọn "Yêu cầu chỉnh sửa".  Báo cáo chỉ đủ điều kiện gửi lên Phòng/Sở khi 100% Tiêu chuẩn đã ở trạng thái "Đã duyệt".* |
+
+**US 3.2.1.2**
+
 *Là Hiệu trưởng, tôi muốn phê duyệt kết quả và gửi báo cáo tự đánh giá lên cơ quan quản lý (Phòng/Sở GD&ĐT) trực tiếp qua hệ thống, để hoàn tất chu kỳ kiểm định của trường.*
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Hoàn tất nhập liệu tại US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Khóa (Lock) dữ liệu, không cho phép sửa đổi sau khi đã gửi báo cáo thành công.* |
+
+**US 3.2.1.3**
+
+*Là Hiệu trưởng, tôi muốn thu hồi báo cáo tự đánh giá đã gửi khi Phòng/Sở chưa duyệt, để tôi có thể sửa lại thông tin sai sót phát hiện sau khi gửi mà không phải chờ bị trả về.*
+
+| Priority (MoSCoW) | *Must* |
+| :---- | :---- |
+| **Estimate** | *3 SP* |
+| **Dependency** | *US 3.2.1.1* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Chỉ cho phép thu hồi khi báo cáo đang ở trạng thái "Chờ duyệt" (Phòng/Sở chưa xử lý). Sau khi thu hồi, dữ liệu mở khóa để chỉnh sửa lại, trạng thái quay về "Dự thảo".* |
+
+# 
 
 # **4\. Theme 4: Quản lý minh chứng **
 
@@ -231,7 +257,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *8 (story points)* |
+| **Estimate** | *8 SP* |
 | **Dependency** | *Không* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Hỗ trợ nhiều định dạng (PDF, DOCX, XLSX, JPG, PNG)* |
@@ -242,7 +268,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 4.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Xây dựng bộ lọc tìm kiếm nâng cao (Advanced Search)* |
@@ -253,7 +279,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *3 (story points)* |
+| **Estimate** | *3 SP* |
 | **Dependency** | *US 4.1.1.1 và US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Thiết kế màn hình hiển thị danh sách cảnh báo "Thiếu minh chứng" lọc theo từng tiêu chí.* |
@@ -264,7 +290,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 4.1.1.1 và US 3.1.1.1* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
 | **Ghi chú** | *Một minh chứng có thể được gắn cho nhiều tiêu chí khác nhau (tái sử dụng).* |
@@ -275,7 +301,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Cấu trúc phân quyền Role-based* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Thiết lập quyền Xem/Thêm/Sửa/Xóa tài liệu.* |
@@ -286,7 +312,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Không* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Log nhật ký chỉnh sửa minh chứng, tài liệu* |
@@ -303,7 +329,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *8 (story points)* |
+| **Estimate** | *8 SP* |
 | **Dependency** | *API tích hợp SSO/Danh bạ từ vnEdu* |
 | **Nguồn / Stakeholder** | *Quản trị viên CNTT* |
 | **Ghi chú** | *Cần cơ chế mapping trường thông tin (Mã GV, Email, SĐT) cho chuẩn xác.* |
@@ -314,7 +340,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 5.1.1.1* |
 | **Nguồn / Stakeholder** | *Quản trị viên CNTT* |
 | **Ghi chú** | *Thiết lập quyền Xem/Thêm/Sửa/Xóa thông tin người dùng* |
@@ -325,7 +351,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 5.1.1.1* |
 | **Nguồn / Stakeholder** | *Quản trị viên CNTT* |
 | **Ghi chú** | *Phân quyền theo Role-based Access Control (RBAC)* |
@@ -342,10 +368,10 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Hoàn tất nhập liệu Theme 3* |
 | **Nguồn / Stakeholder** | *Cán bộ phụ trách* |
-| **Ghi chú** | *\- Cần thiết kế template chuẩn (chứa các placeholder) để hệ thống tự động điền dữ liệu (mapping data). \- Hiển thị toàn bộ thông tin điểm số, nhận xét điểm mạnh/điểm yếu thành một trang tổng hợp duy nhất dưới dạng văn bản liền mạch để người dùng đọc cuộn (scroll) dễ dàng.* |
+| **Ghi chú** | *\- Cần thiết kế template chuẩn (chứa các placeholder) để hệ thống tự động điền dữ liệu (mapping data). \- Hiển thị toàn bộ thông tin điểm số, nhận xét điểm mạnh/điểm yếu thành một trang tổng hợp duy nhất dưới dạng văn bản liền mạch để người dùng đọc cuộn dễ dàng.* |
 
 **US 6.1.1.2**
 
@@ -353,7 +379,7 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *US 6.1.1.1* |
 | **Nguồn / Stakeholder** | *Hiệu trưởng* |
 | **Ghi chú** | *Tích hợp thư viện Export file phía Backend để đảm bảo giữ nguyên định dạng font chữ, căn lề.* |
@@ -368,12 +394,21 @@
 
 | Priority (MoSCoW) | *Must* |
 | :---- | :---- |
-| **Estimate** | *5 (story points)* |
+| **Estimate** | *5 SP* |
 | **Dependency** | *Tích hợp luồng phản hồi từ cấp Quản lý* |
 | **Nguồn / Stakeholder** | *Cán bộ trường* |
 | **Ghi chú** | *Cần hiển thị chi tiết lý do trả về/yêu cầu sửa đổi đính kèm từ Phòng GD&ĐT.* |
 
-# 
+**US 6.2.1.2**
+
+*Là Hiệu trưởng, tôi muốn xem kết quả đánh giá chính thức từ Phòng/Sở GD&ĐT sau khi báo cáo được duyệt, để nắm được đánh giá cuối cùng và mức xếp loại chính thức của trường.       *
+
+| Priority (MoSCoW) | *Must* |
+| :---- | :---- |
+| **Estimate** | *3 SP* |
+| **Dependency** | *US 6.2.1.1* |
+| **Nguồn / Stakeholder** | *Hiệu trưởng* |
+| **Ghi chú** | *Hiển thị song song điểm tự đánh giá và điểm đánh giá chính thức (nếu có chênh lệch) để nhà trường dễ so sánh, đối chiếu.* |
 
 # 
 
