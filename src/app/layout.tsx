@@ -1,13 +1,9 @@
-/**
- * Root Layout – Next.js App Router
- * Tham khảo react/apps/core
- */
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'App Developer Portal',
-  description: 'Next.js app – template from templates/react',
+  title: 'App Developer Portal | MOET',
+  description: 'Cong thong tin danh cho nha phat trien tich hop API va ung dung giao duc.',
 };
 
 export default function RootLayout({
@@ -16,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
